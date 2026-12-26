@@ -4,215 +4,173 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173c31">
-  <meta name="description" content="诸城牛猪行情位置判断工具：用公开数据和固定规则，判断当前处于存栏观望、补栏窗口、出栏窗口或暂停操作中的哪一个。不预测价格，不生成交易信号。">
-  <meta property="og:title" content="诸城牛猪行情位置判断工具">
-  <meta property="og:description" content="不是价格预测，也不是交易信号。只回答：现在处在什么位置，以及为什么。">
-  <title>诸城牛猪行情位置判断工具 · 只判位置，不测价格</title>
+  <meta name="description" content="诸城牛猪价格趋势与前瞻：一张基于公开与官方数据的价格趋势图，配以有条件的未来走向和可执行建议。不是确定性预测。">
+  <meta property="og:title" content="诸城牛猪价格趋势与前瞻">
+  <meta property="og:description" content="一张价格趋势图，一份有条件的未来走向，以及几条可执行的建议。">
+  <title>诸城牛猪价格趋势与前瞻</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/trend.css">
   <link rel="stylesheet" href="assets/chat.css">
 </head>
-<body>
-  <a class="skip-link" href="#today">跳到今日四行判断</a>
+<body class="trend-page">
+  <a class="skip-link" href="#trend">跳到价格趋势</a>
 
-  <header class="masthead" id="top">
-    <div class="masthead-inner">
-      <a class="brand" href="#top" aria-label="回到顶部">
-        <span class="brand-seal" aria-hidden="true">诸</span>
-        <span class="brand-copy">
+  <header class="t-topbar" id="top">
+    <div class="t-shell t-topbar-inner">
+      <a class="t-brand" href="#top" aria-label="回到顶部">
+        <span class="t-brand-seal" aria-hidden="true">诸</span>
+        <span class="t-brand-copy">
           <strong>诸城牧情观察台</strong>
-          <small>ZHUCHENG · LIVESTOCK POSITION</small>
+          <small>PRICE TREND &amp; OUTLOOK</small>
         </span>
       </a>
-      <nav class="main-nav" aria-label="页内导航">
-        <a href="#today">今日四行</a>
-        <a href="#signals">信号依据</a>
-        <a href="#cow-section">牛端</a>
-        <a href="#charts">位置图</a>
-        <a href="#sources">数据台账</a>
-        <a href="#rules">规则边界</a>
+      <nav class="t-nav" aria-label="页内导航">
+        <a href="#trend">价格趋势</a>
+        <a href="#outlook">未来走向</a>
+        <a href="#advice">建议</a>
+        <a href="#sources">来源与口径</a>
       </nav>
-      <div class="masthead-meta">
-        <span class="meta-pill">规则 <span id="metaRulesVersion">—</span></span>
-        <span class="meta-pill meta-date"><span id="metaAsOf">—</span></span>
-      </div>
+      <span class="t-topdate">数据截至 <b id="tTopAsOf">—</b></span>
     </div>
   </header>
 
-  <main>
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-copy">
-        <p class="kicker"><span>ZHUCHENG</span> / LIVESTOCK POSITION MONITOR</p>
-        <h1 id="heroTitle">诸城牛猪行情<br><span>位置判断工具</span></h1>
-        <p class="hero-lede">不是价格预测，也不是交易信号。<br>只回答一件事：<strong>现在处在什么位置，以及为什么。</strong></p>
-        <div class="hero-principles" aria-label="工具原则">
-          <span><i>01</i> 公开数据</span>
-          <span><i>02</i> 固定规则</span>
-          <span><i>03</i> 来源可追</span>
-          <span><i>04</i> 不测价格</span>
+  <main id="main">
+    <section class="t-hero" aria-labelledby="tHeroTitle">
+      <div class="t-shell t-hero-grid">
+        <div class="t-hero-copy">
+          <p class="t-kicker">ZHUCHENG / LIVESTOCK PRICE OUTLOOK</p>
+          <h1 id="tHeroTitle">先看价格，<br><span>再看下一步。</span></h1>
+          <p class="t-hero-deck">去掉复杂的规则面板，只留一张价格趋势图、一份有条件的未来走向，和几条可以执行的建议。</p>
+          <p class="t-hero-summary" id="tHeroSummary">正在读取价格趋势…</p>
         </div>
-      </div>
-      <aside class="hero-aside" aria-label="判断日">
-        <div class="date-slab">
-          <span class="date-slab-label">判断日 / AS OF</span>
-          <div class="date-slab-main">
-            <strong id="heroDay">—</strong><span class="date-slab-dot">·</span><span id="heroMonthYear">—</span>
-          </div>
-          <div class="date-slab-foot">
-            <span id="heroYear">—</span>
-            <span id="heroWeekday">—</span>
-          </div>
-        </div>
-        <div class="position-stamp" aria-hidden="true">
-          <span>不测价格</span>
-          <span>只判位置</span>
-        </div>
-      </aside>
-    </section>
-
-    <section class="today-section" id="today" aria-labelledby="todayTitle">
-      <div class="section-heading section-heading-tight">
-        <div class="section-number">01</div>
-        <div>
-          <p class="section-kicker">今日位置 / FOUR LINES</p>
-          <h2 id="todayTitle">先看这四行。</h2>
-          <p class="section-intro">每行一个位置，颜色只是一眼的提示；往下看，是规则与数据。</p>
-        </div>
-        <a class="waiting-badge" id="waitingBadge" href="#data-freshness">正在读取数据…</a>
-      </div>
-      <div class="verdict-stack" id="topRows" aria-live="polite">
-        <div class="loading-block">正在按规则读取今日位置…</div>
-      </div>
-      <div class="summary-card" id="summaryCard">
-        <div class="summary-head">
-          <span class="summary-label">一句话摘要 / ONE SENTENCE</span>
-          <button class="copy-btn" id="copySummary" type="button">复制摘要 <span aria-hidden="true">↗</span></button>
-        </div>
-        <p class="summary-text" id="summaryText">正在生成带来源标注的摘要…</p>
-        <p class="summary-foot">方括号里是来源与日期；没有来源的判断不会出现在这里。</p>
-      </div>
-    </section>
-
-    <section class="signals-section" id="signals" aria-labelledby="signalsTitle">
-      <div class="section-heading">
-        <div class="section-number">02</div>
-        <div>
-          <p class="section-kicker">规则拆解 / EVIDENCE, NOT OPINION</p>
-          <h2 id="signalsTitle">判断是怎么形成的</h2>
-          <p class="section-intro">A、B、C 三个信号，加上一个猪粮比确认；全部由代码按 <code>config/rules.json</code> 计算。不是 AI 的判断。</p>
-        </div>
-      </div>
-
-      <div class="signals-layout">
-        <div class="signals-main">
-          <div class="signal-grid" id="signalCards"></div>
-          <div id="ratioCard"></div>
-          <div class="gate-strip" id="gateStrip"></div>
-          <div class="rule-table-card" id="ruleTable"></div>
-        </div>
-        <aside class="freshness-card" id="data-freshness" aria-labelledby="freshTitle">
-          <div class="card-head">
-            <div>
-              <p class="card-kicker">数据新鲜度</p>
-              <h3 id="freshTitle">诸城本地最小集合</h3>
-            </div>
-            <span class="micro-badge" id="freshBadge">—</span>
-          </div>
-          <div class="fresh-list" id="freshList"></div>
-          <div class="fresh-note" id="freshNote"></div>
+        <aside class="t-snapshot" aria-label="当前价格速览" id="tHeroSnapshot">
+          <div class="t-snapshot-loading">正在载入价格速览…</div>
         </aside>
       </div>
     </section>
 
-    <section class="cow-section" id="cow-section" aria-labelledby="cowTitle">
-      <div class="section-heading">
-        <div class="section-number">03</div>
-        <div>
-          <p class="section-kicker">牛端 / LOW FREQUENCY, ONE SIGNAL</p>
-          <h2 id="cowTitle">牛周期很长，<br>不拿价格替母牛回答。</h2>
-          <p class="section-intro">牛端唯一核心信号，是每月手工录入一次的 <code>zhu_mother_ratio_manual</code>。山东活牛均价只作辅助校准，不单独触发。</p>
-        </div>
-      </div>
-      <div class="cow-panel" id="cowContent"></div>
-      <div class="cow-rules-grid" id="cowRules"></div>
-      <div class="regional-block">
-        <div class="regional-head">
+    <section class="t-section" id="trend" aria-labelledby="trendTitle">
+      <div class="t-shell">
+        <div class="t-section-head">
+          <span class="t-section-index" aria-hidden="true">01</span>
           <div>
-            <p class="card-kicker">周边参照 / CONTEXT, NOT SIGNAL</p>
-            <h3>潍坊下辖县市肉牛分析</h3>
+            <p class="t-eyebrow">PRICE TREND / 价格趋势</p>
+            <h2 id="trendTitle">一张图，看一年。</h2>
+            <p class="t-section-intro">只画已经公布的价格。切换“生猪 / 活牛”，看清各自的方向；不同来源和线型都标在图上，不把省级均价当成诸城单点。</p>
           </div>
-          <span class="micro-badge">不进入诸城牛端信号</span>
         </div>
-        <div class="regional-grid" id="regionalRefs"></div>
+
+        <div class="t-chart-card">
+          <div class="t-chart-toolbar">
+            <div class="t-tabs" id="tChartTabs" role="tablist" aria-label="选择价格品种"></div>
+            <span class="t-range" id="tChartRange">近一年</span>
+          </div>
+          <div class="t-chart-title-row">
+            <div>
+              <p class="t-monolabel" id="tChartEyebrow"></p>
+              <h3 id="tChartTitle">—</h3>
+              <p class="t-chart-unit">单位：元/公斤</p>
+            </div>
+            <p class="t-chart-reading" id="tChartReading"></p>
+          </div>
+          <div class="t-chart-wrap">
+            <div class="t-chart-host" id="tChart" tabindex="0" role="img" aria-label="价格趋势图"></div>
+            <div class="t-tooltip" id="tTooltip" hidden></div>
+          </div>
+          <div class="t-chart-legend" id="tChartLegend"></div>
+          <div class="t-stats" id="tChartStats"></div>
+          <div class="t-chart-notes" id="tChartNotes"></div>
+        </div>
       </div>
     </section>
 
-    <section class="charts-section" id="charts" aria-labelledby="chartsTitle">
-      <div class="section-heading">
-        <div class="section-number">04</div>
-        <div>
-          <p class="section-kicker">数据里的位置 / HISTORY IS CONTEXT</p>
-          <h2 id="chartsTitle">看位置，不猜下一格</h2>
-          <p class="section-intro">图只画已经发生的公开数据。没有目标价，没有预测线，也没有“未来走势”。</p>
+    <section class="t-section t-outlook-section" id="outlook" aria-labelledby="outlookTitle">
+      <div class="t-shell">
+        <div class="t-section-head">
+          <span class="t-section-index" aria-hidden="true">02</span>
+          <div>
+            <p class="t-eyebrow">SCENARIOS, NOT FORECASTS / 未来走向</p>
+            <h2 id="outlookTitle">不是预言，<br>是条件情景。</h2>
+            <p class="t-section-intro">把事实、官方原文和本页的情景判断分开。没有任何目标价；条件变了，判断也应该变。</p>
+          </div>
         </div>
+
+        <div class="t-outlook-intro">
+          <p class="t-outlook-lead" id="tOutlookLead"></p>
+          <figure class="t-official-quote" id="tOfficialQuote" hidden>
+            <div class="t-quote-label" id="tQuoteLabel"></div>
+            <blockquote id="tQuoteText"></blockquote>
+            <figcaption><a id="tQuoteLink" target="_blank" rel="noopener noreferrer"></a></figcaption>
+          </figure>
+        </div>
+
+        <div class="t-outlook-cards" id="tOutlookCards"></div>
+        <p class="t-scenario-caveat" id="tOutlookCaveat"></p>
       </div>
-      <div class="province-strip" id="provinceStrip"></div>
-      <div class="charts-grid" id="chartsGrid"></div>
     </section>
 
-    <section class="sources-section" id="sources" aria-labelledby="sourcesTitle">
-      <div class="section-heading">
-        <div class="section-number">05</div>
-        <div>
-          <p class="section-kicker">数据源台账 / FIXED PRIORITY</p>
-          <h2 id="sourcesTitle">谁先说，谁只做旁证</h2>
-          <p class="section-intro">优先级写死在 <code>config/sources.json</code>：诸城本地在前，省级只做显式兜底，全国官方仅作信号 A 的代理，牛价只做校准。</p>
+    <section class="t-section" id="advice" aria-labelledby="adviceTitle">
+      <div class="t-shell">
+        <div class="t-section-head">
+          <span class="t-section-index" aria-hidden="true">03</span>
+          <div>
+            <p class="t-eyebrow">ACTION LIST / 建议</p>
+            <h2 id="adviceTitle">现在可以怎么做。</h2>
+            <p class="t-section-intro">按出栏、补栏、活牛和成本四件事给建议；是经营提示，不代替你自己的判断。</p>
+          </div>
         </div>
+        <div class="t-advice-grid" id="tAdviceGrid"></div>
       </div>
-      <div class="cross-strip" id="crossStrip"></div>
-      <ol class="sources-list" id="sourcesList"></ol>
     </section>
 
-    <section class="rules-section" id="rules" aria-labelledby="rulesTitle">
-      <div class="section-heading">
-        <div class="section-number">06</div>
-        <div>
-          <p class="section-kicker">边界与速查 / HOW TO READ THIS</p>
-          <h2 id="rulesTitle">先读边界，再读结论</h2>
-          <p class="section-intro">这是位置判断工具，不是价格预测器，也不是交易信号软件。把下面的禁止事项当作产品的一部分。</p>
+    <section class="t-section t-sources-section" id="sources" aria-labelledby="sourcesTitle">
+      <div class="t-shell">
+        <div class="t-section-head">
+          <span class="t-section-index" aria-hidden="true">04</span>
+          <div>
+            <p class="t-eyebrow">SOURCES &amp; METHOD / 来源与口径</p>
+            <h2 id="sourcesTitle">数字从哪里来。</h2>
+            <p class="t-section-intro">官方信息与公开市场报价分开标注；原始链接、发布日期和用途都保留。</p>
+          </div>
+        </div>
+        <div class="t-sources-layout">
+          <ol class="t-source-list" id="tSourceList"></ol>
+          <aside class="t-notes-card" aria-labelledby="notesTitle">
+            <h3 id="notesTitle">读之前，先知道</h3>
+            <ul id="tNotesList"></ul>
+          </aside>
         </div>
       </div>
-      <div class="boundaries-grid" id="boundariesList"></div>
-      <div class="rule-digest" id="ruleDigest"></div>
-      <div class="fresh-rules" id="freshRules"></div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-main">
-      <div class="footer-brand">
-        <span class="brand-seal">诸</span>
+  <footer class="t-footer">
+    <div class="t-shell t-footer-inner">
+      <div class="t-footer-brand">
+        <span class="t-brand-seal" aria-hidden="true">诸</span>
         <div>
           <strong>诸城牧情观察台</strong>
-          <p>公开数据 · 固定规则 · 位置判断</p>
+          <p>价格趋势 · 条件情景 · 行动建议</p>
         </div>
       </div>
-      <p class="footer-disclaimer" id="disclaimer"></p>
-      <div class="footer-meta">
-        <span id="generatedAt">—</span>
-        <span>规则 v<span id="footerRulesVersion">—</span></span>
-        <a href="data/dashboard.json">机器可读 JSON</a>
+      <p class="t-footer-disclaimer" id="tDisclaimer"></p>
+      <div class="t-footer-meta">
+        <span>数据截至 <b id="tFooterAsOf">—</b></span>
+        <span id="tGeneratedAt">—</span>
+        <a href="data/trend.json">查看趋势数据 JSON</a>
+        <a href="#top">回到顶部 ↑</a>
       </div>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript>
-    <div class="noscript">这个仪表盘需要 JavaScript 才能从公开数据包中渲染四行判断。请启用 JavaScript 后刷新。</div>
+    <div class="noscript">这张价格趋势与前瞻页面需要启用 JavaScript 才能读取数据并绘图。请启用后刷新。</div>
   </noscript>
 
-  <script src="assets/dashboard-data.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="assets/trend-data.js"></script>
+  <script src="assets/trend.js"></script>
   <script src="assets/chat.js"></script>
 </body>
 </html>

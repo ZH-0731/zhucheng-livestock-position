@@ -6,13 +6,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_static_site_has_top_four_placeholders_and_offline_assets():
+def test_static_site_has_the_one_chart_page_and_offline_assets():
     html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
-    for node_id in ("topRows", "summaryText", "signalCards", "cowContent", "chartsGrid", "sourcesList", "freshList"):
+    for node_id in (
+        "tHeroSummary", "tHeroSnapshot", "tChart", "tChartTabs", "tChartLegend",
+        "tOutlookCards", "tAdviceGrid", "tSourceList", "tNotesList",
+    ):
         assert f'id="{node_id}"' in html
-    assert "assets/app.js" in html and "assets/dashboard-data.js" in html
-    assert "assets/styles.css" in html
-    assert "不测价格" in html and "只判位置" in html
+    assert "assets/trend.js" in html and "assets/trend-data.js" in html
+    assert "assets/trend.css" in html and "assets/styles.css" in html
+    assert "assets/chat.js" in html and "assets/chat.css" in html
+    # The old position-dashboard is intentionally no longer loaded on the homepage.
+    assert "assets/app.js" not in html and "assets/dashboard-data.js" not in html
+    assert "条件情景" in html and "不是预言" in html
     # The app is offline-first and does not load external fonts / scripts.
     assert "http://" not in html.split("<script src=")[-1] and "https://" not in html.split("<script src=")[-1]
 
