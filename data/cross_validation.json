@@ -1,12 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T15:38:08+08:00",
+  "updated_at": "2026-12-26T17:17:19+08:00",
   "zhue": {
     "source_id": "ZHUE_ZHUCENG",
-    "fetched_at": "2026-12-26T13:58:15+08:00",
+    "fetched_at": "2026-12-26T17:15:45+08:00",
     "discovery_url": "https://bj.zhue.com.cn/mobi/list-c-0-cou-3639-s-0-sort-2.html",
     "api_url": "https://bj.zhue.com.cn/mobi/list.php?act=asynclist&mid=&sort=2&s_id=0&cou_id=3639&c_id=9&city_id=906",
     "rows": [
+      {
+        "date": "2026-12-26",
+        "value": 10.1,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21223288"
+      },
       {
         "date": "2026-12-25",
         "value": 10.1,
@@ -158,29 +166,21 @@
         "region": "诸城市",
         "breed": "外三元",
         "url": "https://bj.zhue.com.cn/mobi/view.php?id=21159244"
-      },
-      {
-        "date": "2026-12-04",
-        "value": 9.5,
-        "unit": "元/公斤",
-        "region": "诸城市",
-        "breed": "外三元",
-        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21155831"
       }
     ],
     "latest": {
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "value": 10.1,
       "unit": "元/公斤",
       "region": "诸城市",
       "breed": "外三元",
-      "url": "https://bj.zhue.com.cn/mobi/view.php?id=21220043"
+      "url": "https://bj.zhue.com.cn/mobi/view.php?id=21223288"
     },
     "region_rule": "仅采信地区明确为诸城市的条目"
   },
   "soozhu": {
     "source_id": "SOOZHU_SHANDONG_COUNTY",
-    "fetched_at": "2026-12-26T15:38:08+08:00",
+    "fetched_at": "2026-12-26T17:17:19+08:00",
     "candidates_scanned": 4,
     "latest_table": {
       "title": "2026.12.26山东省瘦肉型肉猪(110kg左右)价格",
