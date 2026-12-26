@@ -435,3 +435,5 @@ python -m pytest -q
 ## 12. 许可证
 
 MIT（见 [LICENSE](LICENSE)）。使用公开数据时请遵守各来源网站的条款与署名要求；来源链接在页面“数据源台账”与配置中完整保留。
+
+在线站点：https://zh-0731.github.io/zhucheng-livestock-position/
