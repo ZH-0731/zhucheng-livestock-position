@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-26T09:46:39+08:00",
+  "zhue": {
+    "source_id": "ZHUE_ZHUCENG",
+    "fetched_at": "2026-12-26T09:46:35+08:00",
+    "discovery_url": "https://bj.zhue.com.cn/mobi/list-c-0-cou-3639-s-0-sort-2.html",
+    "api_url": "https://bj.zhue.com.cn/mobi/list.php?act=asynclist&mid=&sort=2&s_id=0&cou_id=3639&c_id=9&city_id=906",
+    "rows": [
+      {
+        "date": "2026-12-25",
+        "value": 10.1,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21220043"
+      },
+      {
+        "date": "2026-12-24",
+        "value": 10.0,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21216709"
+      },
+      {
+        "date": "2026-12-23",
+        "value": 10.2,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21213448"
+      },
+      {
+        "date": "2026-12-22",
+        "value": 10.0,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21210161"
+      },
+      {
+        "date": "2026-12-21",
+        "value": 9.7,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21206594"
+      },
+      {
+        "date": "2026-12-20",
+        "value": 9.6,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21203502"
+      },
+      {
+        "date": "2026-12-19",
+        "value": 9.8,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21200097"
+      },
+      {
+        "date": "2026-12-18",
+        "value": 10.0,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21196853"
+      },
+      {
+        "date": "2026-12-17",
+        "value": 9.9,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21193624"
+      },
+      {
+        "date": "2026-12-16",
+        "value": 10.0,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21190493"
+      },
+      {
+        "date": "2026-12-15",
+        "value": 9.6,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21187396"
+      },
+      {
+        "date": "2026-12-13",
+        "value": 10.2,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21182279"
+      },
+      {
+        "date": "2026-12-12",
+        "value": 10.0,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21179177"
+      },
+      {
+        "date": "2026-12-11",
+        "value": 9.3,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21176312"
+      },
+      {
+        "date": "2026-12-10",
+        "value": 9.2,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21173021"
+      },
+      {
+        "date": "2026-12-09",
+        "value": 9.2,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21170078"
+      },
+      {
+        "date": "2026-12-08",
+        "value": 9.5,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21166956"
+      },
+      {
+        "date": "2026-12-07",
+        "value": 9.6,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21163652"
+      },
+      {
+        "date": "2026-12-05",
+        "value": 9.6,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21159244"
+      },
+      {
+        "date": "2026-12-04",
+        "value": 9.5,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21155831"
+      }
+    ],
+    "latest": {
+      "date": "2026-12-25",
+      "value": 10.1,
+      "unit": "元/公斤",
+      "region": "诸城市",
+      "breed": "外三元",
+      "url": "https://bj.zhue.com.cn/mobi/view.php?id=21220043"
+    },
+    "region_rule": "仅采信地区明确为诸城市的条目"
+  },
+  "soozhu": {
+    "source_id": "SOOZHU_SHANDONG_COUNTY",
+    "fetched_at": "2026-12-26T09:46:39+08:00",
+    "candidates_scanned": 5,
+    "latest_table": {
+      "title": "2026.12.25山东省瘦肉型肉猪(110kg左右)价格",
+      "url": "https://www.soozhu.com/article/522976/",
+      "published_at": "2026-12-25"
+    },
+    "latest_zhucheng": null,
+    "note": "搜猪网每日仅公开山东省部分县域价格；未出现‘潍坊市—诸城市’行时不取其他县行。该行只作交叉验证与本地价格第 4 顺位。"
+  }
+}

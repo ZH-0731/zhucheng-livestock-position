@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c31">
+  <meta name="description" content="诸城牛猪行情位置判断工具：用公开数据和固定规则，判断当前处于存栏观望、补栏窗口、出栏窗口或暂停操作中的哪一个。不预测价格，不生成交易信号。">
+  <meta property="og:title" content="诸城牛猪行情位置判断工具">
+  <meta property="og:description" content="不是价格预测，也不是交易信号。只回答：现在处在什么位置，以及为什么。">
+  <title>诸城牛猪行情位置判断工具 · 只判位置，不测价格</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/chat.css">
+</head>
+<body>
+  <a class="skip-link" href="#today">跳到今日四行判断</a>
+
+  <header class="masthead" id="top">
+    <div class="masthead-inner">
+      <a class="brand" href="#top" aria-label="回到顶部">
+        <span class="brand-seal" aria-hidden="true">诸</span>
+        <span class="brand-copy">
+          <strong>诸城牧情观察台</strong>
+          <small>ZHUCHENG · LIVESTOCK POSITION</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="页内导航">
+        <a href="#today">今日四行</a>
+        <a href="#signals">信号依据</a>
+        <a href="#cow-section">牛端</a>
+        <a href="#charts">位置图</a>
+        <a href="#sources">数据台账</a>
+        <a href="#rules">规则边界</a>
+      </nav>
+      <div class="masthead-meta">
+        <span class="meta-pill">规则 <span id="metaRulesVersion">—</span></span>
+        <span class="meta-pill meta-date"><span id="metaAsOf">—</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="kicker"><span>ZHUCHENG</span> / LIVESTOCK POSITION MONITOR</p>
+        <h1 id="heroTitle">诸城牛猪行情<br><span>位置判断工具</span></h1>
+        <p class="hero-lede">不是价格预测，也不是交易信号。<br>只回答一件事：<strong>现在处在什么位置，以及为什么。</strong></p>
+        <div class="hero-principles" aria-label="工具原则">
+          <span><i>01</i> 公开数据</span>
+          <span><i>02</i> 固定规则</span>
+          <span><i>03</i> 来源可追</span>
+          <span><i>04</i> 不测价格</span>
+        </div>
+      </div>
+      <aside class="hero-aside" aria-label="判断日">
+        <div class="date-slab">
+          <span class="date-slab-label">判断日 / AS OF</span>
+          <div class="date-slab-main">
+            <strong id="heroDay">—</strong><span class="date-slab-dot">·</span><span id="heroMonthYear">—</span>
+          </div>
+          <div class="date-slab-foot">
+            <span id="heroYear">—</span>
+            <span id="heroWeekday">—</span>
+          </div>
+        </div>
+        <div class="position-stamp" aria-hidden="true">
+          <span>不测价格</span>
+          <span>只判位置</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="today-section" id="today" aria-labelledby="todayTitle">
+      <div class="section-heading section-heading-tight">
+        <div class="section-number">01</div>
+        <div>
+          <p class="section-kicker">今日位置 / FOUR LINES</p>
+          <h2 id="todayTitle">先看这四行。</h2>
+          <p class="section-intro">每行一个位置，颜色只是一眼的提示；往下看，是规则与数据。</p>
+        </div>
+        <a class="waiting-badge" id="waitingBadge" href="#data-freshness">正在读取数据…</a>
+      </div>
+      <div class="verdict-stack" id="topRows" aria-live="polite">
+        <div class="loading-block">正在按规则读取今日位置…</div>
+      </div>
+      <div class="summary-card" id="summaryCard">
+        <div class="summary-head">
+          <span class="summary-label">一句话摘要 / ONE SENTENCE</span>
+          <button class="copy-btn" id="copySummary" type="button">复制摘要 <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="summary-text" id="summaryText">正在生成带来源标注的摘要…</p>
+        <p class="summary-foot">方括号里是来源与日期；没有来源的判断不会出现在这里。</p>
+      </div>
+    </section>
+
+    <section class="signals-section" id="signals" aria-labelledby="signalsTitle">
+      <div class="section-heading">
+        <div class="section-number">02</div>
+        <div>
+          <p class="section-kicker">规则拆解 / EVIDENCE, NOT OPINION</p>
+          <h2 id="signalsTitle">判断是怎么形成的</h2>
+          <p class="section-intro">A、B、C 三个信号，加上一个猪粮比确认；全部由代码按 <code>config/rules.json</code> 计算。不是 AI 的判断。</p>
+        </div>
+      </div>
+
+      <div class="signals-layout">
+        <div class="signals-main">
+          <div class="signal-grid" id="signalCards"></div>
+          <div id="ratioCard"></div>
+          <div class="gate-strip" id="gateStrip"></div>
+          <div class="rule-table-card" id="ruleTable"></div>
+        </div>
+        <aside class="freshness-card" id="data-freshness" aria-labelledby="freshTitle">
+          <div class="card-head">
+            <div>
+              <p class="card-kicker">数据新鲜度</p>
+              <h3 id="freshTitle">诸城本地最小集合</h3>
+            </div>
+            <span class="micro-badge" id="freshBadge">—</span>
+          </div>
+          <div class="fresh-list" id="freshList"></div>
+          <div class="fresh-note" id="freshNote"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="cow-section" id="cow-section" aria-labelledby="cowTitle">
+      <div class="section-heading">
+        <div class="section-number">03</div>
+        <div>
+          <p class="section-kicker">牛端 / LOW FREQUENCY, ONE SIGNAL</p>
+          <h2 id="cowTitle">牛周期很长，<br>不拿价格替母牛回答。</h2>
+          <p class="section-intro">牛端唯一核心信号，是每月手工录入一次的 <code>zhu_mother_ratio_manual</code>。山东活牛均价只作辅助校准，不单独触发。</p>
+        </div>
+      </div>
+      <div class="cow-panel" id="cowContent"></div>
+      <div class="cow-rules-grid" id="cowRules"></div>
+      <div class="regional-block">
+        <div class="regional-head">
+          <div>
+            <p class="card-kicker">周边参照 / CONTEXT, NOT SIGNAL</p>
+            <h3>潍坊下辖县市肉牛分析</h3>
+          </div>
+          <span class="micro-badge">不进入诸城牛端信号</span>
+        </div>
+        <div class="regional-grid" id="regionalRefs"></div>
+      </div>
+    </section>
+
+    <section class="charts-section" id="charts" aria-labelledby="chartsTitle">
+      <div class="section-heading">
+        <div class="section-number">04</div>
+        <div>
+          <p class="section-kicker">数据里的位置 / HISTORY IS CONTEXT</p>
+          <h2 id="chartsTitle">看位置，不猜下一格</h2>
+          <p class="section-intro">图只画已经发生的公开数据。没有目标价，没有预测线，也没有“未来走势”。</p>
+        </div>
+      </div>
+      <div class="province-strip" id="provinceStrip"></div>
+      <div class="charts-grid" id="chartsGrid"></div>
+    </section>
+
+    <section class="sources-section" id="sources" aria-labelledby="sourcesTitle">
+      <div class="section-heading">
+        <div class="section-number">05</div>
+        <div>
+          <p class="section-kicker">数据源台账 / FIXED PRIORITY</p>
+          <h2 id="sourcesTitle">谁先说，谁只做旁证</h2>
+          <p class="section-intro">优先级写死在 <code>config/sources.json</code>：诸城本地在前，省级只做显式兜底，全国官方仅作信号 A 的代理，牛价只做校准。</p>
+        </div>
+      </div>
+      <div class="cross-strip" id="crossStrip"></div>
+      <ol class="sources-list" id="sourcesList"></ol>
+    </section>
+
+    <section class="rules-section" id="rules" aria-labelledby="rulesTitle">
+      <div class="section-heading">
+        <div class="section-number">06</div>
+        <div>
+          <p class="section-kicker">边界与速查 / HOW TO READ THIS</p>
+          <h2 id="rulesTitle">先读边界，再读结论</h2>
+          <p class="section-intro">这是位置判断工具，不是价格预测器，也不是交易信号软件。把下面的禁止事项当作产品的一部分。</p>
+        </div>
+      </div>
+      <div class="boundaries-grid" id="boundariesList"></div>
+      <div class="rule-digest" id="ruleDigest"></div>
+      <div class="fresh-rules" id="freshRules"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <span class="brand-seal">诸</span>
+        <div>
+          <strong>诸城牧情观察台</strong>
+          <p>公开数据 · 固定规则 · 位置判断</p>
+        </div>
+      </div>
+      <p class="footer-disclaimer" id="disclaimer"></p>
+      <div class="footer-meta">
+        <span id="generatedAt">—</span>
+        <span>规则 v<span id="footerRulesVersion">—</span></span>
+        <a href="data/dashboard.json">机器可读 JSON</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>
+    <div class="noscript">这个仪表盘需要 JavaScript 才能从公开数据包中渲染四行判断。请启用 JavaScript 后刷新。</div>
+  </noscript>
+
+  <script src="assets/dashboard-data.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/chat.js"></script>
+</body>
+</html>

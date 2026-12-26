@@ -1,0 +1,321 @@
+{
+  "version": "1.0.0",
+  "title": "诸城牛猪行情位置判断 · 确定性规则",
+  "description": "唯一用途是判断当前位置（存栏观望 / 补栏窗口 / 出栏窗口 / 暂停操作），不预测价格，不生成交易信号。所有阈值与条件在本文件可调；代码只执行本文件。",
+  "timezone": "Asia/Shanghai",
+  "freshness_days": {
+    "local_hog_price": 7,
+    "local_stock": 90,
+    "local_sow": 90,
+    "local_cost": 180,
+    "local_beef_price": 7,
+    "local_narrative": 60,
+    "province_weekly": 14,
+    "province_cattle": 14,
+    "national_sow": 125,
+    "history_max_age_days": 365,
+    "weekly_report_max_gap_days": 10
+  },
+  "source_selection": {
+    "local_analysis_source_id": "SD_XM_ZHUCHENG_ANALYSIS",
+    "local_hog_price_source_ids": [
+      "SD_XM_ZHUCHENG_ANALYSIS",
+      "ZHUWANG_ZHUCENG",
+      "SOOZHU_SHANDONG_COUNTY"
+    ],
+    "cross_validation_source_ids": [
+      "ZHUE_ZHUCENG",
+      "SOOZHU_SHANDONG_COUNTY"
+    ],
+    "province_weekly_source_id": "SD_XM_WEEKLY",
+    "national_sow_source_id": "MOA_SOW",
+    "cow_price_source_id": "SD_CATTLE_WEEKLY",
+    "manual_cow_field": "zhu_mother_ratio_manual"
+  },
+  "price_selection_note": "信号 C 的猪价按本地来源优先级取数：本地专项分析发布且在 7 日内 > 中国养猪网诸城 > 搜猪网潍坊市—诸城市行；猪易网只做交叉验证。官方专项分析超过 7 日则视为过期，不可覆盖当日中国养猪网本地价。",
+  "signal_a": {
+    "label": "产能方向",
+    "cadence": "月度",
+    "basis": "官方发布的能繁母猪存栏环比（sow_mom_pct）",
+    "accelerate_consecutive_more_negative": 2,
+    "treat_zero_mom_as_stabilizing": true,
+    "local_state_local": true,
+    "states": {
+      "accelerating": "去化加速",
+      "stabilizing": "去化减速/企稳",
+      "none": "未确认",
+      "unavailable": "数据不足"
+    },
+    "rules": [
+      {
+        "id": "A-ACCEL",
+        "state": "去化加速",
+        "when": "最近 3 个官方环比均为负，且后两次降幅依次扩大（降幅连续 2 次扩大）"
+      },
+      {
+        "id": "A-STABLE",
+        "state": "去化减速/企稳",
+        "when": "最新环比转正或持平；或最近两次均为负且最新降幅收窄"
+      },
+      {
+        "id": "A-NONE",
+        "state": "未确认",
+        "when": "数据可评估，但以上两种形态均不满足"
+      },
+      {
+        "id": "A-UNAVAILABLE",
+        "state": "数据不足",
+        "when": "本地与全国代理均不可用，或回溯序列不足"
+      }
+    ],
+    "fallback_warning": "全国代理，诸城本地产能信号缺失",
+    "proxy_output_prefix": "全国代理",
+    "narrative_note": "诸城最近一期专项分析有效（60 日内）时，若其正文明确出现“补栏意愿低迷”，信号 B 以本地文字为优先；若最新分析未出现该表述，则不拿旧文覆盖省报仔猪价。"
+  },
+  "signal_b": {
+    "label": "补栏意愿",
+    "cadence": "周度",
+    "local_weak_phrases": [
+      "补栏意愿低迷",
+      "补栏意愿弱",
+      "补栏意愿不足"
+    ],
+    "local_state_weak": "补栏意愿弱",
+    "province_piglet_no_new_low_weeks": 2,
+    "province_piglet_lookback_weeks": 52,
+    "province_piglet_min_prior_weeks": 3,
+    "province_state_bottom": "补栏意愿可能触底",
+    "state_none": "未确认",
+    "state_unavailable": "数据不足",
+    "rules": [
+      {
+        "id": "B-LOCAL-WEAK",
+        "state": "补栏意愿弱",
+        "when": "最新一期诸城专项分析（60 日内）明确出现“补栏意愿低迷/弱/不足”"
+      },
+      {
+        "id": "B-PROVINCE-BOTTOM",
+        "state": "补栏意愿可能触底",
+        "when": "无本地偏弱文字覆盖时，山东省级周报仔猪销售均价最近 2 周均不低于各自之前 52 周的最低值（连续 2 周不创新低）"
+      },
+      {
+        "id": "B-NONE",
+        "state": "未确认",
+        "when": "数据可评估，但以上条件均不满足"
+      },
+      {
+        "id": "B-UNAVAILABLE",
+        "state": "数据不足",
+        "when": "本地文字与省级仔猪价均不可评估"
+      }
+    ]
+  },
+  "pig_grain_recovery": {
+    "label": "猪粮比回升确认",
+    "deep_loss_ceiling": 5.0,
+    "lookback_days": 60,
+    "min_observations_in_lookback": 14,
+    "min_rebound_points": 0.25,
+    "rule_id": "PIG-GRAIN-RECOVERY",
+    "condition": "最新本地猪粮比 >= 5.0，且回看 60 日内曾低于 5.0，并且较区间低点回升至少 0.25 个比值点",
+    "note": "5.0:1 为官方过度下跌一级预警的常用界线；本工具把低于 5.0:1 视为深度亏损区。此处是位置规则配置，不是价格预测。"
+  },
+  "signal_c": {
+    "label": "出栏压力",
+    "cadence": "周度（按日价格滚动评估）",
+    "stock_recent_mean_prior_observations": 3,
+    "stock_recent_mean_min_prior_observations": 2,
+    "stock_mean_deadband_pct": 0.0,
+    "cost_interval_policy": "strict_outside_range",
+    "states": {
+      "pressure": "出栏压力大",
+      "improving": "出栏窗口改善",
+      "none": "未确认",
+      "unavailable": "数据不足"
+    },
+    "rules": [
+      {
+        "id": "C-PRESSURE",
+        "state": "出栏压力大",
+        "when": "诸城最新存栏高于此前最多 3 次可用存栏的近期均值，且诸城出栏均价低于本地综合成本区间下沿"
+      },
+      {
+        "id": "C-IMPROVING",
+        "state": "出栏窗口改善",
+        "when": "诸城最新存栏低于近期均值，且诸城出栏均价高于本地综合成本区间上沿"
+      },
+      {
+        "id": "C-NONE",
+        "state": "未确认",
+        "when": "数据可评估，但以上两种组合均不满足"
+      },
+      {
+        "id": "C-UNAVAILABLE",
+        "state": "数据不足",
+        "when": "本地存栏、猪价、综合成本任一缺失或过期，或近期均值所需历史不足"
+      }
+    ],
+    "cost_interval_note": "专项分析给出区间时：出栏价低于区间下沿才算“低于成本”，高于区间上沿才算“高于成本”；落在区间内部不触发方向。"
+  },
+  "cross_validation": {
+    "max_same_day_diff_pct": 3.0,
+    "note": "交叉验证只检查同一日期的本地报价是否互相接近，不进入任何信号触发；缺同一日期报价时不对方向下结论。"
+  },
+  "pig_decision": {
+    "require_all_signals_evaluable": true,
+    "conflict_policy": "pause",
+    "missing_policy": "pause",
+    "no_match_policy": "pause",
+    "pause_output": "暂停操作",
+    "pause_tone": "yellow",
+    "pause_one_liner": "不给出方向，列明缺失数据项",
+    "rules": [
+      {
+        "id": "P-HOLD",
+        "output": "存栏观望",
+        "tone": "yellow",
+        "one_liner": "产能仍在收缩，但补栏意愿未起，不急于入场",
+        "condition_text": "A=去化加速 且 B=补栏意愿弱",
+        "when": [
+          {
+            "kind": "signal",
+            "signal": "A",
+            "equals": "去化加速"
+          },
+          {
+            "kind": "signal",
+            "signal": "B",
+            "equals": "补栏意愿弱"
+          }
+        ]
+      },
+      {
+        "id": "P-RESTOCK",
+        "output": "补栏窗口",
+        "tone": "green",
+        "one_liner": "产能去化接近尾声，补栏意愿触底，可以开始看",
+        "condition_text": "A=去化减速/企稳 且 B=补栏意愿可能触底 且 猪粮比从深度亏损区回升",
+        "when": [
+          {
+            "kind": "signal",
+            "signal": "A",
+            "equals": "去化减速/企稳"
+          },
+          {
+            "kind": "signal",
+            "signal": "B",
+            "equals": "补栏意愿可能触底"
+          },
+          {
+            "kind": "pig_grain_recovery",
+            "equals": true
+          }
+        ]
+      },
+      {
+        "id": "P-EXIT-PRESS",
+        "output": "出栏窗口（压力型）",
+        "tone": "red",
+        "one_liner": "不压栏，按节奏出，避免集中砸价",
+        "condition_text": "C=出栏压力大（诸城存栏高于近期均值 + 出栏均价低于本地综合成本）",
+        "when": [
+          {
+            "kind": "signal",
+            "signal": "C",
+            "equals": "出栏压力大"
+          }
+        ]
+      },
+      {
+        "id": "P-EXIT-IMPROVE",
+        "output": "出栏窗口（改善型）",
+        "tone": "green",
+        "one_liner": "正常出栏，可适度观望但不过度压栏",
+        "condition_text": "C=出栏窗口改善（诸城出栏均价高于本地综合成本 + 存栏低于近期均值）",
+        "when": [
+          {
+            "kind": "signal",
+            "signal": "C",
+            "equals": "出栏窗口改善"
+          }
+        ]
+      }
+    ],
+    "signal_tone": {
+      "A": {
+        "去化加速": "yellow",
+        "去化减速/企稳": "green",
+        "未确认": "yellow",
+        "数据不足": "yellow"
+      },
+      "C": {
+        "出栏压力大": "red",
+        "出栏窗口改善": "green",
+        "未确认": "yellow",
+        "数据不足": "yellow"
+      }
+    }
+  },
+  "cow": {
+    "manual_field": "zhu_mother_ratio_manual",
+    "allowed_values": {
+      "low": "低",
+      "normal": "正常",
+      "high": "偏高"
+    },
+    "high_min_consecutive_months": 3,
+    "valid_month_policy": "current_or_previous_calendar_month",
+    "core_signal_note": "牛端信号以手动母牛占比为主，价格仅辅助",
+    "price_proxy_note": "牛价为山东省级代理，非诸城单点",
+    "province_proxy_note": "省级替代，本地数据待补",
+    "low_price_yuan_kg": 25.0,
+    "high_price_yuan_kg": 27.0,
+    "low_price_sustained_weeks": 2,
+    "high_requires_positive_yoy": true,
+    "outputs": {
+      "missing": "暂停操作 / 母牛信号缺失",
+      "low_normal": "母牛端未确认收缩，牛端补栏窗口尚未打开，不因牛价短期上涨而追入",
+      "high_unconfirmed": "母牛占比偏高，但持续未满一个季度，牛端补栏窗口尚未确认",
+      "high_confirmed_base": "牛端补栏窗口偏向打开，但需结合牛价是否已脱离亏损区",
+      "price_low": "牛端仍处亏损/微利区，补栏需极度谨慎",
+      "price_high": "牛端盈利区，但补栏决策仍以母牛字段为准，不以价格单独触发",
+      "price_mid": "山东活牛价处于盈亏平衡附近或未形成盈利确认，价格不单独触发"
+    },
+    "rule_ids": {
+      "missing": "BOV-MISSING-MANUAL",
+      "low_normal": "BOV-LOW-NORMAL",
+      "high_unconfirmed": "BOV-HIGH-UNCONFIRMED",
+      "high_confirmed": "BOV-HIGH-CONFIRMED",
+      "price_low": "BOV-PRICE-LOW",
+      "price_high": "BOV-PRICE-HIGH"
+    },
+    "tone": {
+      "missing": "red",
+      "low_normal": "yellow",
+      "high_unconfirmed": "yellow",
+      "high_confirmed_profit": "green",
+      "high_confirmed_watch": "yellow"
+    }
+  },
+  "ai_extraction": {
+    "role": "仅从诸城专项分析正文中抽取字段，不参与任何信号判定，不生成结论或预测。",
+    "model": "deepseek-chat",
+    "base_url": "https://api.deepseek.com",
+    "temperature": 0,
+    "max_input_chars": 8000,
+    "max_output_tokens": 1600,
+    "only_review_status_enters_signal": true,
+    "pending_marker": "need_review",
+    "schema_fields": [
+      "stock_total_wan",
+      "sow_wan",
+      "sow_mom_pct",
+      "hog_price_yuan_kg",
+      "cost_low_yuan_kg",
+      "cost_high_yuan_kg",
+      "weak_restock_quote",
+      "profit_status",
+      "explicit_as_of"
+    ]
+  }
+}

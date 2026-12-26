@@ -1,0 +1,268 @@
+{
+  "version": "1.0.0",
+  "region": {
+    "province": "山东省",
+    "prefecture": "潍坊市",
+    "county": "诸城市",
+    "county_code": "370782"
+  },
+  "priority_policy": "按 priority 升序取数；诸城本地数据在有效期内时不得用省级数据覆盖。省级数据只在本地缺失或过期时显式兜底，并标注来源与日期。",
+  "daily_task": "每日 16:45（北京时间）后：诸城猪价、玉米、豆粕、猪粮比；猪易网/搜猪网交叉验证；若山东省畜牧兽医局周报有更新则合并。",
+  "weekly_task": "每周一 08:00（北京时间）：山东省畜牧兽医局最新一期“每周行评”，提取肥猪均价、仔猪价、猪粮比、活牛均价与同比/环比。",
+  "monthly_task": "每月 15 日 10:00（北京时间）：检索诸城市专项分析并解析新文；抓取农业农村部最新季度能繁母猪官方数据；更新区域肉牛参照。",
+  "manual_task": "录入 zhu_mother_ratio_manual 后立即重算牛端规则并重建仪表盘。",
+  "sources": [
+    {
+      "id": "SD_XM_ZHUCHENG_ANALYSIS",
+      "priority": 1,
+      "name": "山东省畜牧兽医局 · 综合分析 · 诸城市专项分析",
+      "short_name": "诸城专项分析",
+      "group": "猪端 · 诸城本地",
+      "scope": "诸城本地",
+      "kind": "official_text",
+      "url": "http://xm.shandong.gov.cn/col/col101455/index.html?number=SD0512",
+      "discovery_url": "http://xm.shandong.gov.cn/module/xxgk/search.jsp?standardXxgk=1&infotypeId=SD0512",
+      "public_access": true,
+      "collector": "shandong_zhucheng_analysis",
+      "cadence": "每月 15 日检索；有新文即抓取",
+      "fields": [
+        "stock_total_wan",
+        "sow_wan",
+        "sow_mom_pct",
+        "hog_price_yuan_kg",
+        "cost_low_yuan_kg",
+        "cost_high_yuan_kg",
+        "restock_narrative",
+        "profit_status_quotes"
+      ],
+      "can_trigger": [
+        "signal_a_local",
+        "signal_c_local",
+        "signal_b_local_narrative"
+      ],
+      "validity_days": {
+        "stock": 90,
+        "sow": 90,
+        "hog_price": 7,
+        "cost": 180,
+        "narrative": 60
+      },
+      "notes": "本地第一优先级。《诸城市生猪生产形势分析》《诸城市近期生猪生产形势分析》等；只取公开正文中的已公布数值与明确文字，不采用“后市预测”内容。"
+    },
+    {
+      "id": "ZHUWANG_ZHUCENG",
+      "priority": 2,
+      "name": "中国养猪网 · 诸城市生猪价格页面",
+      "short_name": "中国养猪网诸城",
+      "group": "猪端 · 诸城本地",
+      "scope": "诸城本地",
+      "kind": "public_web_and_open_api",
+      "url": "https://zhujia.zhuwang.com.cn/pigin-370782.shtml",
+      "related_urls": [
+        "https://zhujia.zhuwang.com.cn/pigprice-370782.shtml",
+        "https://zhujia.zhuwang.com.cn/piglocal-370782.shtml",
+        "https://zhujia.zhuwang.com.cn/maizeprice-370782.shtml",
+        "https://zhujia.zhuwang.com.cn/beanprice-370782.shtml"
+      ],
+      "history_api": {
+        "url": "https://xt.yangzhu.vip/data/getzhujiahitsdata",
+        "method": "POST",
+        "params": {
+          "areano": "370782",
+          "datetype": "0"
+        },
+        "ptypes": {
+          "outer": "1",
+          "inner": "2",
+          "local_breed": "3",
+          "corn": "4",
+          "soybean_meal": "5"
+        }
+      },
+      "public_access": true,
+      "collector": "zhuwang_daily",
+      "cadence": "每日",
+      "fields": [
+        "hog_price_outer_yuan_kg",
+        "hog_price_inner_yuan_kg",
+        "hog_price_local_breed_yuan_kg",
+        "corn_yuan_ton",
+        "soybean_meal_yuan_ton",
+        "pig_grain_ratio"
+      ],
+      "can_trigger": [
+        "signal_c_local_price",
+        "pig_grain_recovery"
+      ],
+      "validity_days": {
+        "hog_price": 7,
+        "pig_grain_ratio": 7
+      },
+      "notes": "页面上的外三元、内三元、土杂猪、玉米、豆粕、猪粮比均可公开查看；历史序列来自页面自身调用的公开接口，无需登录。出栏价格信号统一取外三元口径。"
+    },
+    {
+      "id": "ZHUE_ZHUCENG",
+      "priority": 3,
+      "name": "猪易网 · 诸城市生猪报价",
+      "short_name": "猪易网诸城",
+      "group": "猪端 · 诸城本地",
+      "scope": "诸城本地",
+      "kind": "public_web",
+      "url": "https://bj.zhue.com.cn/",
+      "discovery_url": "https://bj.zhue.com.cn/mobi/list-c-0-cou-3639-s-0-sort-2.html",
+      "public_access": true,
+      "collector": "zhue_daily",
+      "cadence": "每日",
+      "fields": [
+        "hog_price_outer_yuan_kg"
+      ],
+      "can_trigger": [],
+      "cross_validation_only": true,
+      "notes": "只采信地区明确为“诸城市”的条目；仅作交叉验证，不单独进入规则触发。"
+    },
+    {
+      "id": "SOOZHU_SHANDONG_COUNTY",
+      "priority": 4,
+      "name": "搜猪网 · 山东省分县生猪价格表",
+      "short_name": "搜猪网山东分县",
+      "group": "猪端 · 诸城本地",
+      "scope": "潍坊市—诸城市",
+      "kind": "public_web",
+      "url": "https://www.soozhu.com/a/6/",
+      "discovery_url": "https://www.soozhu.com/c/zhujia/sanyuanshengzhu/",
+      "public_access": true,
+      "collector": "soozhu_daily",
+      "cadence": "每日（有表即扫描）",
+      "fields": [
+        "hog_price_outer_yuan_kg"
+      ],
+      "can_trigger": [
+        "signal_c_local_price"
+      ],
+      "notes": "只提取“山东省 / 潍坊市 / 诸城市”所在行；该站每日只公开部分县域，未必每天出现诸城行。作为本地价格第 4 顺位及交叉验证，不能覆盖前序本地数据。"
+    },
+    {
+      "id": "SD_XM_WEEKLY",
+      "priority": 5,
+      "name": "山东省畜牧兽医局 · 每周行评（山东省畜产品市场行情分析）",
+      "short_name": "山东每周行评",
+      "group": "猪端 · 省级兜底",
+      "scope": "山东省级",
+      "kind": "official_text",
+      "url": "http://xm.shandong.gov.cn/col/col101456/index.html?number=SD0510",
+      "discovery_url": "http://xm.shandong.gov.cn/module/xxgk/search.jsp?standardXxgk=1&infotypeId=SD0510",
+      "public_access": true,
+      "collector": "shandong_weekly",
+      "cadence": "每周一；每日检查是否有更新",
+      "fields": [
+        "hog_price_yuan_kg",
+        "hog_price_yoy_pct",
+        "hog_price_wow_pct",
+        "piglet_price_yuan_kg",
+        "piglet_price_yoy_pct",
+        "piglet_price_wow_pct",
+        "pig_grain_ratio",
+        "live_cattle_price_yuan_kg",
+        "hog_profit_loss_note"
+      ],
+      "can_trigger": [
+        "signal_b_province_piglet",
+        "province_reference"
+      ],
+      "validity_days": {
+        "weekly_report": 14
+      },
+      "notes": "信号 B 明确允许的山东省级仔猪价来源；同时提取活牛价格。省肥猪价、省猪粮比只作方向参考，不能覆盖诸城本地同口径数据。"
+    },
+    {
+      "id": "MOA_SOW",
+      "priority": 6,
+      "name": "农业农村部生猪专题 · 能繁母猪存栏月度/季度数据",
+      "short_name": "农业农村部生猪专题",
+      "group": "猪端 · 全国兜底",
+      "scope": "全国",
+      "kind": "official_statistics",
+      "url": "https://www.moa.gov.cn/ztzl/szcpxx/jdsj/",
+      "public_access": true,
+      "collector": "moa_sow",
+      "cadence": "每月 15 日检查最新官方数据",
+      "fields": [
+        "sow_national_wan",
+        "sow_national_mom_pct",
+        "sow_national_yoy_pct"
+      ],
+      "can_trigger": [
+        "signal_a_national_proxy"
+      ],
+      "validity_days": {
+        "national_sow": 125
+      },
+      "notes": "只采信农业农村部生猪专题的官方发布值或官方发布表格中的官方环比；不采信第三方推算。队列官方值按季度末发布，非季末月份仅使用官方页面已发布的数值，不自行外推。"
+    },
+    {
+      "id": "SD_CATTLE_WEEKLY",
+      "priority": 7,
+      "name": "山东省畜牧总站周报 · 全省活牛出栏均价",
+      "short_name": "山东活牛周报",
+      "group": "牛端 · 省级代理",
+      "scope": "山东省级代理",
+      "kind": "official_text",
+      "url": "http://xm.shandong.gov.cn/col/col101456/index.html?number=SD0510",
+      "public_access": true,
+      "collector": "shandong_weekly",
+      "cadence": "每周（与每周行评同页提取）",
+      "fields": [
+        "live_cattle_price_yuan_kg",
+        "live_cattle_price_yoy_pct",
+        "live_cattle_price_wow_pct",
+        "live_cattle_breakeven_low_yuan_kg",
+        "live_cattle_breakeven_high_yuan_kg"
+      ],
+      "can_trigger": [
+        "cow_price_calibration"
+      ],
+      "validity_days": {
+        "live_cattle": 14
+      },
+      "notes": "山东省畜牧总站周报，每逢周一随每周行评发布。只作牛价方向辅助校准；不能替代 zhu_mother_ratio_manual，也不能单独触发牛端补栏或出栏。"
+    },
+    {
+      "id": "SD_XM_REGIONAL_BEEF",
+      "priority": 8,
+      "name": "潍坊市下辖县市肉牛分析（安丘、昌邑等）· 区域参照",
+      "short_name": "区域肉牛参照",
+      "group": "牛端 · 区域参照",
+      "scope": "区域参照，非诸城本地信号",
+      "kind": "official_text",
+      "url": "http://xm.shandong.gov.cn/col/col101455/index.html?number=SD0512",
+      "public_access": true,
+      "collector": "shandong_regional_beef",
+      "cadence": "每月 15 日",
+      "fields": [
+        "regional_beef_reference"
+      ],
+      "can_trigger": [],
+      "notes": "仅展示安丘、昌邑等潍坊下辖县市公开肉牛分析，作为区域参照；不视为诸城本地数据，不进入任何规则触发。"
+    },
+    {
+      "id": "MANUAL_COW_RATIO",
+      "priority": 9,
+      "name": "zhu_mother_ratio_manual · 母牛占比人工字段",
+      "short_name": "母牛占比手动字段",
+      "group": "牛端 · 唯一核心信号",
+      "scope": "诸城及周边交易市场/牛群",
+      "kind": "manual",
+      "url": null,
+      "public_access": true,
+      "collector": "manual",
+      "cadence": "每月一次；录入后立即重算",
+      "fields": [
+        "zhu_mother_ratio_manual"
+      ],
+      "can_trigger": [
+        "cow_core_signal"
+      ],
+      "notes": "唯一无法自动化的牛端信号：使用者每月对诸城及周边交易市场/牛群中母牛占比做粗略判断（低/正常/偏高）。不得用任何自动数据替代、插补或伪造；为空时牛端必须锁定“暂停操作 / 母牛信号缺失”。"
+    }
+  ]
+}

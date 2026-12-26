@@ -1,0 +1,48 @@
+name: 每月录入母牛占比（zhu_mother_ratio_manual）
+description: 由使用者每月一次对诸城及周边交易市场/牛群中母牛占比做粗略判断（低/正常/偏高）。提交后自动重算牛端规则并部署仪表盘。
+title: "[母牛占比] 录入 zhu_mother_ratio_manual"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 这是牛端唯一的核心信号，必须由人填写
+
+        请只根据你对 **诸城及周边交易市场 / 牛群中母牛占比** 的粗略判断填写。  
+        本工具不会用任何自动数据替代这个字段；为空或过期时，牛端固定输出 **“暂停操作 / 母牛信号缺失”**。
+
+        只有仓库的 owner / member / collaborator 提交的录入会被处理。提交后本 Issue 会收到回执并自动关闭；同一月份再次录入会覆盖该月记录。
+  - type: dropdown
+    id: ratio
+    attributes:
+      label: 母牛占比判断
+      description: 低 / 正常 / 偏高（人工粗略判断）
+      options:
+        - 低
+        - 正常
+        - 偏高
+    validations:
+      required: true
+  - type: input
+    id: month
+    attributes:
+      label: 生效月份（YYYY-MM）
+      description: 留空表示当前北京时间月份。可以补录过去的月份；不要填写未来月份。
+      placeholder: "例如 2026-12"
+    validations:
+      required: false
+  - type: textarea
+    id: note
+    attributes:
+      label: 备注（可选）
+      description: 例如观察到的交易市场、牛群或渠道。不要填个人信息。
+      placeholder: "可选，简短备注"
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 数据确认
+      description: 必须勾选。此确认是人工字段与自动数据的边界。
+      options:
+        - label: 我确认这是对诸城及周边交易市场/牛群中母牛占比的粗略人工判断，不是从自动数据推断。
+          required: true

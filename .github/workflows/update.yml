@@ -1,0 +1,197 @@
+name: 更新位置仪表盘并部署 Pages
+
+on:
+  schedule:
+    # GitHub Actions cron is UTC. Beijing is UTC+8 (no DST).
+    - cron: "45 8 * * *"   # 每日 16:45 北京时间
+    - cron: "0 0 * * 1"    # 每周一 08:00 北京时间
+    - cron: "0 2 15 * *"   # 每月 15 日 10:00 北京时间
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "运行类型（all=全量；build=只重算不抓数）"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - daily
+          - weekly
+          - monthly
+          - build
+          - manual-only
+      cow_ratio:
+        description: "可选手动录入：低 / 正常 / 偏高（或 low / normal / high），留空不录"
+        required: false
+        default: ""
+        type: string
+      cow_month:
+        description: "可选手动录入月份 YYYY-MM；留空=当前北京时间月份"
+        required: false
+        default: ""
+        type: string
+      cow_note:
+        description: "可选手动录入备注"
+        required: false
+        default: ""
+        type: string
+  issues:
+    # 公开 Issue Form 是 zhucheng_local.json 里 zhu_mother_ratio_manual 的零后端录入入口。
+    # 仅 owner / member / collaborator 的母牛占比表事件会进入 Job。
+    types: [opened, edited]
+  push:
+    # 页面内 AI 助手经你确认后提交代码时，重新抓数、跑测试并部署。
+    # 工作流自己用 GITHUB_TOKEN 的提交不会再次触发 workflow，因此没有循环。
+    branches: [main, master]
+    paths:
+      - "config/**"
+      - "zhuposition/**"
+      - "tests/**"
+      - "docs/**"
+      - "data/**"
+      - "README.md"
+      - "requirements.txt"
+      - "requirements-dev.txt"
+      - "pyproject.toml"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: zhucheng-position-dashboard
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: >-
+      github.event_name != 'issues' ||
+      ((github.event.issue.author_association == 'OWNER' ||
+        github.event.issue.author_association == 'MEMBER' ||
+        github.event.issue.author_association == 'COLLABORATOR') &&
+       (contains(github.event.issue.title, '母牛占比') ||
+        contains(github.event.issue.body, '母牛占比判断')))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Resolve task mode
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+        run: |
+          python - <<'PY'
+          import os
+          event = os.environ.get("EVENT_NAME", "")
+          if event == "schedule":
+              schedule = os.environ.get("EVENT_SCHEDULE", "")
+              mode = {
+                  "45 8 * * *": "daily",
+                  "0 0 * * 1": "weekly",
+                  "0 2 15 * *": "monthly",
+              }.get(schedule, "all")
+          elif event == "issues":
+              mode = "manual-only"
+          else:
+              mode = os.environ.get("INPUT_MODE") or "all"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"mode={mode}\n")
+          print("mode =", mode)
+          PY
+
+      - name: Handle cow-ratio entry from GitHub Issue form
+        if: github.event_name == 'issues'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_PATH: ${{ github.event_path }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          PAGES_URL: ${{ vars.PAGES_URL || '' }}
+        run: |
+          python -m zhuposition handle-issue \
+            --event "$EVENT_PATH" \
+            --repo "$REPO" \
+            --issue-number "$ISSUE_NUMBER" \
+            --comment \
+            --pages-url "$PAGES_URL"
+
+      - name: Optional cow-ratio entry from workflow_dispatch
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.cow_ratio != ''
+        env:
+          COW_RATIO: ${{ github.event.inputs.cow_ratio }}
+          COW_MONTH: ${{ github.event.inputs.cow_month }}
+          COW_NOTE: ${{ github.event.inputs.cow_note }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          python -m zhuposition manual set \
+            --value "$COW_RATIO" \
+            --month "$COW_MONTH" \
+            --note "$COW_NOTE" \
+            --by "github:$ACTOR" \
+            --no-rebuild
+
+      - name: Collect public sources, run deterministic rules, rebuild dashboard
+        if: github.event_name != 'issues'
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          python -m zhuposition update \
+            --mode "${{ steps.plan.outputs.mode }}" \
+            --repo "${{ github.repository }}"
+
+      - name: Recompute after manual Issue entry
+        if: github.event_name == 'issues'
+        run: |
+          python -m zhuposition update \
+            --mode manual-only \
+            --repo "${{ github.repository }}"
+
+      - name: Test deterministic engine and parsers
+        run: python -m pytest -q
+
+      - name: Commit updated data and generated dashboard
+        run: |
+          git config user.name "zhuposition-bot"
+          git config user.email "zhuposition-bot@users.noreply.github.com"
+          git add -A data docs
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "chore: update position dashboard [skip ci]"
+            git push
+          fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
