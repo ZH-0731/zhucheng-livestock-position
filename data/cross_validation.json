@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T13:58:29+08:00",
+  "updated_at": "2026-12-26T14:36:07+08:00",
   "zhue": {
     "source_id": "ZHUE_ZHUCENG",
     "fetched_at": "2026-12-26T13:58:15+08:00",
@@ -180,7 +180,7 @@
   },
   "soozhu": {
     "source_id": "SOOZHU_SHANDONG_COUNTY",
-    "fetched_at": "2026-12-26T13:58:29+08:00",
+    "fetched_at": "2026-12-26T14:36:07+08:00",
     "candidates_scanned": 4,
     "latest_table": {
       "title": "2026.12.26山东省瘦肉型肉猪(110kg左右)价格",
