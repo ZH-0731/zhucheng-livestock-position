@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-27T17:17:33+08:00",
-  "as_of_date": "2026-12-27",
+  "generated_at": "2026-12-28T08:35:46+08:00",
+  "as_of_date": "2026-12-28",
   "display": {
-    "small_date": "2026.12.27",
-    "weekday": "日",
-    "as_of_label": "2026年12月27日"
+    "small_date": "2026.12.28",
+    "weekday": "一",
+    "as_of_label": "2026年12月28日"
   },
   "meta": {
     "title": "诸城牛猪行情位置判断工具",
@@ -263,7 +263,7 @@
           "[诸城本地·2026-12-10]"
         ],
         "fallback_warning": null,
-        "age_days": 17,
+        "age_days": 18,
         "valid_until_days": 90,
         "national_reference": {
           "evaluable": true,
@@ -356,7 +356,7 @@
             "[全国代理·2026-10-29]"
           ],
           "fallback_warning": "全国代理，诸城本地产能信号缺失",
-          "age_days": 88,
+          "age_days": 89,
           "valid_until_days": 125
         },
         "key": "A",
@@ -388,7 +388,7 @@
           "evaluable": true,
           "valid": true,
           "published_at": "2026-12-10",
-          "age_days": 17,
+          "age_days": 18,
           "valid_for_days": 60,
           "phrase_found": null,
           "phrases": [
@@ -1567,7 +1567,7 @@
             }
           ],
           "latest_piglet_price": 14.37,
-          "age_days": 6
+          "age_days": 7
         },
         "latest_piglet_price": 14.37,
         "history": [
@@ -1702,7 +1702,7 @@
           "low": null,
           "high": null
         },
-        "stock_age_days": 17,
+        "stock_age_days": 18,
         "stock_fresh": true,
         "stock_limit_days": 90,
         "price": {
@@ -1724,7 +1724,7 @@
             "value": 9.91,
             "as_of_date": "2026-11-30",
             "published_at": "2026-12-10",
-            "age_days": 27,
+            "age_days": 28,
             "limit_days": 7,
             "fresh": false,
             "quote": "商品肥猪出栏均价9.91元/公斤",
@@ -1733,14 +1733,14 @@
             "low": null,
             "high": null,
             "status": "stale",
-            "status_text": "过期（27 天 > 7 天）"
+            "status_text": "过期（28 天 > 7 天）"
           },
           {
             "source_id": "ZHUWANG_ZHUCENG",
             "value": 10.1,
             "as_of_date": "2026-12-27",
             "published_at": "2026-12-27",
-            "age_days": 0,
+            "age_days": 1,
             "limit_days": 7,
             "fresh": true,
             "quote": "生猪(外三元) 10.1 元/公斤",
@@ -1766,7 +1766,7 @@
         },
         "cost_meta": {
           "fresh": true,
-          "age_days": 157,
+          "age_days": 158,
           "limit_days": 180,
           "reason": "最新本地综合成本在有效期内"
         },
@@ -1837,9 +1837,9 @@
           "valid_days_cost": 180
         },
         "age_days": {
-          "stock": 17,
-          "price": 0,
-          "cost": 157
+          "stock": 18,
+          "price": 1,
+          "cost": 158
         },
         "tone": "red"
       }
@@ -1855,7 +1855,7 @@
         "[诸城本地·2026-12-27]"
       ],
       "as_of_date": "2026-12-27",
-      "age_days": 0,
+      "age_days": 1,
       "lookback_min": 4.11,
       "lookback_min_date": "2026-11-09",
       "lookback_observations": 61,
@@ -2147,7 +2147,7 @@
       "wow_pct": 0.8,
       "date": "2026-12-21",
       "published_at": "2026-12-21",
-      "age_days": 6,
+      "age_days": 7,
       "source_id": "SD_CATTLE_WEEKLY",
       "source_tag": "[山东省级代理·2026-12-21]",
       "is_province_proxy": true,
@@ -2250,7 +2250,7 @@
       "unit": "万头",
       "observed_date": "2026-12-10",
       "published_at": "2026-12-10",
-      "age_days": 17,
+      "age_days": 18,
       "limit_days": 90,
       "status": "valid",
       "status_label": "有效",
@@ -2266,7 +2266,7 @@
       "unit": "万头",
       "observed_date": "2026-12-10",
       "published_at": "2026-12-10",
-      "age_days": 17,
+      "age_days": 18,
       "limit_days": 90,
       "status": "valid",
       "status_label": "有效",
@@ -2282,7 +2282,7 @@
       "unit": "元/公斤",
       "observed_date": "2026-12-27",
       "published_at": "2026-12-27",
-      "age_days": 0,
+      "age_days": 1,
       "limit_days": 7,
       "status": "valid",
       "status_label": "有效",
@@ -2298,7 +2298,7 @@
       "unit": "元/公斤",
       "observed_date": "2026-07-23",
       "published_at": "2026-07-23",
-      "age_days": 157,
+      "age_days": 158,
       "limit_days": 180,
       "status": "valid",
       "status_label": "有效",
@@ -2377,7 +2377,7 @@
     "hog_profit_loss_note": "按出栏体重120公斤/头测算，第51周自繁自养头均亏损约315元，外购仔猪育肥模式头均亏损约280元，中小养殖户经营压力持续存在",
     "source_tag": "[山东省级代理·2026-12-21]",
     "fresh": true,
-    "age_days": 6
+    "age_days": 7
   },
   "cross_validation": {
     "threshold_pct": 3.0,
@@ -2760,10 +2760,6 @@
       "subtitle": "近 120 天 · 对照本地综合成本区间",
       "unit": "元/公斤",
       "points": [
-        {
-          "date": "2026-08-29",
-          "value": 10.8
-        },
         {
           "date": "2026-08-30",
           "value": 11.0
@@ -4098,41 +4094,17 @@
   },
   "source_health": {
     "last_run": {
-      "at": "2026-12-27T17:17:33+08:00",
-      "mode": "daily",
-      "as_of": "2026-12-27",
+      "at": "2026-12-28T08:35:46+08:00",
+      "mode": "weekly",
+      "as_of": "2026-12-28",
       "results": {
-        "zhuwang": {
-          "ok": true,
-          "source_id": "ZHUWANG_ZHUCENG",
-          "records": 367,
-          "message": "中国养猪网诸城日报：367 天，最新 2026-12-27，外三元 10.1 元/公斤、猪粮比 4.88",
-          "warnings": [],
-          "duration_ms": 10974
-        },
-        "zhue": {
-          "ok": true,
-          "source_id": "ZHUE_ZHUCENG",
-          "records": 20,
-          "message": "猪易网诸城报价：20 条，最新 2026-12-27 9.9 元/公斤",
-          "warnings": [],
-          "duration_ms": 2483
-        },
-        "soozhu": {
-          "ok": true,
-          "source_id": "SOOZHU_SHANDONG_COUNTY",
-          "records": 4,
-          "message": "搜猪网：扫描 4 篇山东分县表；最近所扫表中无诸城市行",
-          "warnings": [],
-          "duration_ms": 14012
-        },
         "weekly": {
           "ok": true,
           "source_id": "SD_XM_WEEKLY",
           "records": 0,
           "message": "每周行评：列表 20 条，新增/更新 0 期（已有 56 期）",
           "warnings": [],
-          "duration_ms": 5157
+          "duration_ms": 3573
         }
       }
     }
