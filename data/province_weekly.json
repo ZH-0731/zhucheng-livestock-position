@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T17:36:39+08:00",
+  "updated_at": "2026-12-30T17:27:41+08:00",
   "source_id": "SD_XM_WEEKLY",
   "weeks": [
     {
@@ -1122,6 +1122,26 @@
       "live_cattle_breakeven_low": 27.0,
       "live_cattle_breakeven_high": 27.0,
       "hog_profit_loss_note": "按出栏体重120公斤/头测算，第51周自繁自养头均亏损约315元，外购仔猪育肥模式头均亏损约280元，中小养殖户经营压力持续存在"
+    },
+    {
+      "week": 52,
+      "title": "第52周山东省畜产品市场行情分析",
+      "url": "http://xm.shandong.gov.cn/art/2026/12/30/art_101456_10386495.html",
+      "published_at": "2026-12-30",
+      "source_id": "SD_XM_WEEKLY",
+      "hog_price": 9.82,
+      "hog_yoy_pct": -16.85,
+      "hog_wow_pct": 1.55,
+      "piglet_price": 14.46,
+      "piglet_yoy_pct": -32.43,
+      "piglet_wow_pct": 0.63,
+      "pig_grain_ratio": 4.31,
+      "live_cattle_price": 34.11,
+      "live_cattle_yoy_pct": 28.33,
+      "live_cattle_wow_pct": 0.74,
+      "live_cattle_breakeven_low": 27.0,
+      "live_cattle_breakeven_high": 27.0,
+      "hog_profit_loss_note": "按出栏体重120公斤/头测算，第52周自繁自养头均亏损约300元，外购仔猪育肥模式头均亏损约240元，中小养殖户经营压力持续存在"
     }
   ]
 }
