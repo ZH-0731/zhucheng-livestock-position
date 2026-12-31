@@ -1,12 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T17:27:38+08:00",
+  "updated_at": "2026-12-31T17:33:58+08:00",
   "zhue": {
     "source_id": "ZHUE_ZHUCENG",
-    "fetched_at": "2026-12-30T17:27:27+08:00",
+    "fetched_at": "2026-12-31T17:29:44+08:00",
     "discovery_url": "https://bj.zhue.com.cn/mobi/list-c-0-cou-3639-s-0-sort-2.html",
     "api_url": "https://bj.zhue.com.cn/mobi/list.php?act=asynclist&mid=&sort=2&s_id=0&cou_id=3639&c_id=9&city_id=906",
     "rows": [
+      {
+        "date": "2026-12-31",
+        "value": 9.5,
+        "unit": "元/公斤",
+        "region": "诸城市",
+        "breed": "外三元",
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21239779"
+      },
       {
         "date": "2026-12-30",
         "value": 9.7,
@@ -158,34 +166,26 @@
         "region": "诸城市",
         "breed": "外三元",
         "url": "https://bj.zhue.com.cn/mobi/view.php?id=21176312"
-      },
-      {
-        "date": "2026-12-10",
-        "value": 9.2,
-        "unit": "元/公斤",
-        "region": "诸城市",
-        "breed": "外三元",
-        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21173021"
       }
     ],
     "latest": {
-      "date": "2026-12-30",
-      "value": 9.7,
+      "date": "2026-12-31",
+      "value": 9.5,
       "unit": "元/公斤",
       "region": "诸城市",
       "breed": "外三元",
-      "url": "https://bj.zhue.com.cn/mobi/view.php?id=21236619"
+      "url": "https://bj.zhue.com.cn/mobi/view.php?id=21239779"
     },
     "region_rule": "仅采信地区明确为诸城市的条目"
   },
   "soozhu": {
     "source_id": "SOOZHU_SHANDONG_COUNTY",
-    "fetched_at": "2026-12-30T17:27:38+08:00",
-    "candidates_scanned": 4,
+    "fetched_at": "2026-12-31T17:33:58+08:00",
+    "candidates_scanned": 5,
     "latest_table": {
-      "title": "2026.12.30山东省瘦肉型肉猪(110kg左右)价格",
-      "url": "https://www.soozhu.com/article/523116/",
-      "published_at": "2026-12-30"
+      "title": "2026.12.31山东省瘦肉型肉猪(110kg左右)价格",
+      "url": "https://www.soozhu.com/article/523158/",
+      "published_at": "2026-12-31"
     },
     "latest_zhucheng": null,
     "note": "搜猪网每日仅公开山东省部分县域价格；未出现‘潍坊市—诸城市’行时不取其他县行。该行只作交叉验证与本地价格第 4 顺位。"
