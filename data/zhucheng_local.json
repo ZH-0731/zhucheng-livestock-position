@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "region": "山东省潍坊市诸城市",
-  "updated_at": "2026-12-31T17:29:41+08:00",
+  "updated_at": "2027-01-01T17:30:14+08:00",
   "zhu_mother_ratio_manual": {
     "field": "zhu_mother_ratio_manual",
     "value": null,
@@ -340,17 +340,6 @@
     ]
   },
   "zhuwang_daily": [
-    {
-      "date": "2025-12-30",
-      "outer": 12.3,
-      "inner": 14.24,
-      "local_breed": 13.01,
-      "corn": 2319.0,
-      "soybean_meal": 3065.0,
-      "pig_grain_ratio": 5.3,
-      "source_id": "ZHUWANG_ZHUCENG",
-      "source_url": "https://zhujia.zhuwang.com.cn/pigprice-370782.shtml"
-    },
     {
       "date": "2025-12-31",
       "outer": 12.4,
@@ -4374,6 +4363,17 @@
       "corn": 2069.0,
       "soybean_meal": 3480.0,
       "pig_grain_ratio": 4.69,
+      "source_id": "ZHUWANG_ZHUCENG",
+      "source_url": "https://zhujia.zhuwang.com.cn/pigprice-370782.shtml"
+    },
+    {
+      "date": "2027-01-01",
+      "outer": 9.5,
+      "inner": 8.97,
+      "local_breed": 8.83,
+      "corn": 2069.0,
+      "soybean_meal": 3480.0,
+      "pig_grain_ratio": 4.59,
       "source_id": "ZHUWANG_ZHUCENG",
       "source_url": "https://zhujia.zhuwang.com.cn/pigprice-370782.shtml"
     }

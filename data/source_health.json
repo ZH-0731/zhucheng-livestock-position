@@ -1,16 +1,16 @@
 {
   "last_run": {
-    "at": "2026-12-31T17:34:00+08:00",
+    "at": "2027-01-01T17:30:33+08:00",
     "mode": "daily",
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-01",
     "results": {
       "zhuwang": {
         "ok": true,
         "source_id": "ZHUWANG_ZHUCENG",
         "records": 367,
-        "message": "中国养猪网诸城日报：367 天，最新 2026-12-31，外三元 9.7 元/公斤、猪粮比 4.69",
+        "message": "中国养猪网诸城日报：367 天，最新 2027-01-01，外三元 9.5 元/公斤、猪粮比 4.59",
         "warnings": [],
-        "duration_ms": 9069
+        "duration_ms": 10456
       },
       "zhue": {
         "ok": true,
@@ -18,7 +18,7 @@
         "records": 20,
         "message": "猪易网诸城报价：20 条，最新 2026-12-31 9.5 元/公斤",
         "warnings": [],
-        "duration_ms": 3134
+        "duration_ms": 2694
       },
       "soozhu": {
         "ok": true,
@@ -26,7 +26,7 @@
         "records": 5,
         "message": "搜猪网：扫描 5 篇山东分县表；最近所扫表中无诸城市行",
         "warnings": [],
-        "duration_ms": 253466
+        "duration_ms": 14945
       },
       "weekly": {
         "ok": true,
@@ -34,36 +34,36 @@
         "records": 0,
         "message": "每周行评：列表 20 条，新增/更新 0 期（已有 57 期）",
         "warnings": [],
-        "duration_ms": 2257
+        "duration_ms": 2015
       }
     }
   },
   "collectors": {
     "ZHUWANG_ZHUCENG": {
       "last_status": "ok",
-      "last_attempt_at": "2026-12-31T17:34:00+08:00",
-      "last_ok_at": "2026-12-31T17:34:00+08:00",
+      "last_attempt_at": "2027-01-01T17:30:33+08:00",
+      "last_ok_at": "2027-01-01T17:30:33+08:00",
       "records": 367,
-      "message": "中国养猪网诸城日报：367 天，最新 2026-12-31，外三元 9.7 元/公斤、猪粮比 4.69"
+      "message": "中国养猪网诸城日报：367 天，最新 2027-01-01，外三元 9.5 元/公斤、猪粮比 4.59"
     },
     "ZHUE_ZHUCENG": {
       "last_status": "ok",
-      "last_attempt_at": "2026-12-31T17:34:00+08:00",
-      "last_ok_at": "2026-12-31T17:34:00+08:00",
+      "last_attempt_at": "2027-01-01T17:30:33+08:00",
+      "last_ok_at": "2027-01-01T17:30:33+08:00",
       "records": 20,
       "message": "猪易网诸城报价：20 条，最新 2026-12-31 9.5 元/公斤"
     },
     "SOOZHU_SHANDONG_COUNTY": {
       "last_status": "ok",
-      "last_attempt_at": "2026-12-31T17:34:00+08:00",
-      "last_ok_at": "2026-12-31T17:34:00+08:00",
+      "last_attempt_at": "2027-01-01T17:30:33+08:00",
+      "last_ok_at": "2027-01-01T17:30:33+08:00",
       "records": 5,
       "message": "搜猪网：扫描 5 篇山东分县表；最近所扫表中无诸城市行"
     },
     "SD_XM_WEEKLY": {
       "last_status": "ok",
-      "last_attempt_at": "2026-12-31T17:34:00+08:00",
-      "last_ok_at": "2026-12-31T17:34:00+08:00",
+      "last_attempt_at": "2027-01-01T17:30:33+08:00",
+      "last_ok_at": "2027-01-01T17:30:33+08:00",
       "records": 0,
       "message": "每周行评：列表 20 条，新增/更新 0 期（已有 57 期）"
     },
@@ -458,7 +458,34 @@
           "message": "每周行评：列表 20 条，新增/更新 0 期（已有 57 期）"
         }
       }
+    },
+    {
+      "at": "2027-01-01T17:30:33+08:00",
+      "mode": "daily",
+      "as_of": "2027-01-01",
+      "results": {
+        "zhuwang": {
+          "ok": true,
+          "records": 367,
+          "message": "中国养猪网诸城日报：367 天，最新 2027-01-01，外三元 9.5 元/公斤、猪粮比 4.59"
+        },
+        "zhue": {
+          "ok": true,
+          "records": 20,
+          "message": "猪易网诸城报价：20 条，最新 2026-12-31 9.5 元/公斤"
+        },
+        "soozhu": {
+          "ok": true,
+          "records": 5,
+          "message": "搜猪网：扫描 5 篇山东分县表；最近所扫表中无诸城市行"
+        },
+        "weekly": {
+          "ok": true,
+          "records": 0,
+          "message": "每周行评：列表 20 条，新增/更新 0 期（已有 57 期）"
+        }
+      }
     }
   ],
-  "updated_at": "2026-12-31T17:34:00+08:00"
+  "updated_at": "2027-01-01T17:30:33+08:00"
 }

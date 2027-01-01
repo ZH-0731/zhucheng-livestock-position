@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:33:58+08:00",
+  "updated_at": "2027-01-01T17:30:31+08:00",
   "zhue": {
     "source_id": "ZHUE_ZHUCENG",
-    "fetched_at": "2026-12-31T17:29:44+08:00",
+    "fetched_at": "2027-01-01T17:30:16+08:00",
     "discovery_url": "https://bj.zhue.com.cn/mobi/list-c-0-cou-3639-s-0-sort-2.html",
     "api_url": "https://bj.zhue.com.cn/mobi/list.php?act=asynclist&mid=&sort=2&s_id=0&cou_id=3639&c_id=9&city_id=906",
     "rows": [
@@ -180,7 +180,7 @@
   },
   "soozhu": {
     "source_id": "SOOZHU_SHANDONG_COUNTY",
-    "fetched_at": "2026-12-31T17:33:58+08:00",
+    "fetched_at": "2027-01-01T17:30:31+08:00",
     "candidates_scanned": 5,
     "latest_table": {
       "title": "2026.12.31山东省瘦肉型肉猪(110kg左右)价格",
