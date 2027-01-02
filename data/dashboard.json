@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2027-01-01T17:30:33+08:00",
-  "as_of_date": "2027-01-01",
+  "generated_at": "2027-01-02T17:18:23+08:00",
+  "as_of_date": "2027-01-02",
   "display": {
-    "small_date": "2027.01.01",
-    "weekday": "五",
-    "as_of_label": "2027年1月1日"
+    "small_date": "2027.01.02",
+    "weekday": "六",
+    "as_of_label": "2027年1月2日"
   },
   "meta": {
     "title": "诸城牛猪行情位置判断工具",
@@ -26,7 +26,7 @@
       "zhu_mother_ratio_manual"
     ]
   },
-  "summary": "猪：诸城能繁母猪 5.2 万头、环比 -1.6% [诸城本地·2026-12-10]；出栏均价 9.50 元/公斤 [诸城本地·2027-01-01] 低于本地综合成本 10.50–11.50 元/公斤 [诸城本地·2026-07-23]；存栏 58.7 万头高于近期均值 57.08 万头 [诸城本地·2026-12-10]；出栏窗口（压力型）：不压栏，按节奏出，避免集中砸价。牛：母牛占比手动字段未录入 [诸城本地·待补]；山东活牛均价 34.11 元/公斤、同比 +28.33% [山东省级代理·2026-12-30] 处于盈利区（牛价为山东省级代理，非诸城单点；省级替代，本地数据待补）；结论：暂停操作 / 母牛信号缺失 [诸城本地·待补]；牛端信号以手动母牛占比为主，价格仅辅助。",
+  "summary": "猪：诸城能繁母猪 5.2 万头、环比 -1.6% [诸城本地·2026-12-10]；出栏均价 8.50 元/公斤 [诸城本地·2027-01-02] 低于本地综合成本 10.50–11.50 元/公斤 [诸城本地·2026-07-23]；存栏 58.7 万头高于近期均值 57.08 万头 [诸城本地·2026-12-10]；出栏窗口（压力型）：不压栏，按节奏出，避免集中砸价。牛：母牛占比手动字段未录入 [诸城本地·待补]；山东活牛均价 34.11 元/公斤、同比 +28.33% [山东省级代理·2026-12-30] 处于盈利区（牛价为山东省级代理，非诸城单点；省级替代，本地数据待补）；结论：暂停操作 / 母牛信号缺失 [诸城本地·待补]；牛端信号以手动母牛占比为主，价格仅辅助。",
   "top_rows": [
     {
       "key": "pig_capacity",
@@ -52,10 +52,10 @@
       "label": "猪·出栏压力",
       "state": "出栏压力大",
       "tone": "red",
-      "text": "出栏均价 9.50 元/公斤 [诸城本地·2027-01-01] 低于本地综合成本 10.50–11.50 元/公斤 [诸城本地·2026-07-23]；存栏 58.7 万头高于近期均值 57.08 万头 [诸城本地·2026-12-10] → 出栏压力大。",
+      "text": "出栏均价 8.50 元/公斤 [诸城本地·2027-01-02] 低于本地综合成本 10.50–11.50 元/公斤 [诸城本地·2026-07-23]；存栏 58.7 万头高于近期均值 57.08 万头 [诸城本地·2026-12-10] → 出栏压力大。",
       "reference_text": "",
       "source_tags": [
-        "[诸城本地·2027-01-01]",
+        "[诸城本地·2027-01-02]",
         "[诸城本地·2026-07-23]",
         "[诸城本地·2026-12-10]"
       ],
@@ -70,11 +70,11 @@
       "label": "猪·综合建议",
       "state": "出栏窗口（压力型）",
       "tone": "red",
-      "text": "诸城能繁母猪 5.2 万头、环比 -1.6% [诸城本地·2026-12-10]；出栏均价 9.50 元/公斤 [诸城本地·2027-01-01] 低于本地综合成本 10.50–11.50 元/公斤 [诸城本地·2026-07-23]；存栏 58.7 万头高于近期均值 57.08 万头 [诸城本地·2026-12-10]；出栏窗口（压力型）：不压栏，按节奏出，避免集中砸价。",
+      "text": "诸城能繁母猪 5.2 万头、环比 -1.6% [诸城本地·2026-12-10]；出栏均价 8.50 元/公斤 [诸城本地·2027-01-02] 低于本地综合成本 10.50–11.50 元/公斤 [诸城本地·2026-07-23]；存栏 58.7 万头高于近期均值 57.08 万头 [诸城本地·2026-12-10]；出栏窗口（压力型）：不压栏，按节奏出，避免集中砸价。",
       "reference_text": "",
       "source_tags": [
         "[诸城本地·2026-12-10]",
-        "[诸城本地·2027-01-01]",
+        "[诸城本地·2027-01-02]",
         "[诸城本地·2026-07-23]",
         "[诸城本地·2026-12-10]"
       ],
@@ -263,7 +263,7 @@
           "[诸城本地·2026-12-10]"
         ],
         "fallback_warning": null,
-        "age_days": 22,
+        "age_days": 23,
         "valid_until_days": 90,
         "national_reference": {
           "evaluable": true,
@@ -341,7 +341,7 @@
             "[全国代理·2026-10-29]"
           ],
           "fallback_warning": "全国代理，诸城本地产能信号缺失",
-          "age_days": 93,
+          "age_days": 94,
           "valid_until_days": 125
         },
         "key": "A",
@@ -373,7 +373,7 @@
           "evaluable": true,
           "valid": true,
           "published_at": "2026-12-10",
-          "age_days": 22,
+          "age_days": 23,
           "valid_for_days": 60,
           "phrase_found": null,
           "phrases": [
@@ -1572,7 +1572,7 @@
             }
           ],
           "latest_piglet_price": 14.46,
-          "age_days": 2
+          "age_days": 3
         },
         "latest_piglet_price": 14.46,
         "history": [
@@ -1689,10 +1689,10 @@
         "state_key": "pressure",
         "state": "出栏压力大",
         "rule_id": "C-PRESSURE",
-        "why": "存栏 58.7 万头高于近期均值 57.08 万头，且出栏价 9.5 低于综合成本区间下沿 10.5 元/公斤",
+        "why": "存栏 58.7 万头高于近期均值 57.08 万头，且出栏价 8.5 低于综合成本区间下沿 10.5 元/公斤",
         "source_tags": [
           "[诸城本地·2026-12-10]",
-          "[诸城本地·2027-01-01]",
+          "[诸城本地·2027-01-02]",
           "[诸城本地·2026-07-23]"
         ],
         "stock": {
@@ -1707,17 +1707,17 @@
           "low": null,
           "high": null
         },
-        "stock_age_days": 22,
+        "stock_age_days": 23,
         "stock_fresh": true,
         "stock_limit_days": 90,
         "price": {
-          "value": 9.5,
-          "as_of_date": "2027-01-01",
-          "published_at": "2027-01-01",
+          "value": 8.5,
+          "as_of_date": "2027-01-02",
+          "published_at": "2027-01-02",
           "source_id": "ZHUWANG_ZHUCENG",
           "url": "https://zhujia.zhuwang.com.cn/pigprice-370782.shtml",
           "title": "中国养猪网 · 诸城市生猪价格",
-          "quote": "生猪(外三元) 9.5 元/公斤",
+          "quote": "生猪(外三元) 8.5 元/公斤",
           "mom_pct": null,
           "low": null,
           "high": null
@@ -1729,7 +1729,7 @@
             "value": 9.91,
             "as_of_date": "2026-11-30",
             "published_at": "2026-12-10",
-            "age_days": 32,
+            "age_days": 33,
             "limit_days": 7,
             "fresh": false,
             "quote": "商品肥猪出栏均价9.91元/公斤",
@@ -1738,17 +1738,17 @@
             "low": null,
             "high": null,
             "status": "stale",
-            "status_text": "过期（32 天 > 7 天）"
+            "status_text": "过期（33 天 > 7 天）"
           },
           {
             "source_id": "ZHUWANG_ZHUCENG",
-            "value": 9.5,
-            "as_of_date": "2027-01-01",
-            "published_at": "2027-01-01",
+            "value": 8.5,
+            "as_of_date": "2027-01-02",
+            "published_at": "2027-01-02",
             "age_days": 0,
             "limit_days": 7,
             "fresh": true,
-            "quote": "生猪(外三元) 9.5 元/公斤",
+            "quote": "生猪(外三元) 8.5 元/公斤",
             "url": "https://zhujia.zhuwang.com.cn/pigprice-370782.shtml",
             "title": "中国养猪网 · 诸城市生猪价格",
             "low": null,
@@ -1771,7 +1771,7 @@
         },
         "cost_meta": {
           "fresh": true,
-          "age_days": 162,
+          "age_days": 163,
           "limit_days": 180,
           "reason": "最新本地综合成本在有效期内"
         },
@@ -1824,14 +1824,14 @@
           "difference_pct": 2.84
         },
         "price_vs_cost": {
-          "price": 9.5,
+          "price": 8.5,
           "cost_low": 10.5,
           "cost_high": 11.5,
           "below_cost": true,
           "above_cost": false,
           "inside_cost_band": false,
-          "gap_to_low": -1.0,
-          "gap_to_high": -2.0
+          "gap_to_low": -2.0,
+          "gap_to_high": -3.0
         },
         "thresholds": {
           "stock_recent_mean_prior_observations": 3,
@@ -1842,9 +1842,9 @@
           "valid_days_cost": 180
         },
         "age_days": {
-          "stock": 22,
+          "stock": 23,
           "price": 0,
-          "cost": 162
+          "cost": 163
         },
         "tone": "red"
       }
@@ -1852,19 +1852,19 @@
     "ratio": {
       "evaluable": true,
       "recovered": false,
-      "value": 4.59,
+      "value": 4.11,
       "label": "猪粮比回升确认",
       "rule_id": "PIG-GRAIN-RECOVERY",
-      "why": "最新 4.59 仍低于 5.00 的深度亏损区上界，未满足“从深度亏损区回升”",
+      "why": "最新 4.11 仍低于 5.00 的深度亏损区上界，未满足“从深度亏损区回升”",
       "source_tags": [
-        "[诸城本地·2027-01-01]"
+        "[诸城本地·2027-01-02]"
       ],
-      "as_of_date": "2027-01-01",
+      "as_of_date": "2027-01-02",
       "age_days": 0,
       "lookback_min": 4.11,
       "lookback_min_date": "2026-11-09",
       "lookback_observations": 61,
-      "rebound_points": 0.48,
+      "rebound_points": 0.0,
       "thresholds": {
         "deep_loss_ceiling": 5.0,
         "lookback_days": 60,
@@ -1872,10 +1872,6 @@
         "min_observations_in_lookback": 14
       },
       "series": [
-        {
-          "date": "2026-11-02",
-          "value": 4.4
-        },
         {
           "date": "2026-11-03",
           "value": 4.3
@@ -2115,6 +2111,10 @@
         {
           "date": "2027-01-01",
           "value": 4.59
+        },
+        {
+          "date": "2027-01-02",
+          "value": 4.11
         }
       ]
     }
@@ -2152,7 +2152,7 @@
       "wow_pct": 0.74,
       "date": "2026-12-30",
       "published_at": "2026-12-30",
-      "age_days": 2,
+      "age_days": 3,
       "source_id": "SD_CATTLE_WEEKLY",
       "source_tag": "[山东省级代理·2026-12-30]",
       "is_province_proxy": true,
@@ -2255,7 +2255,7 @@
       "unit": "万头",
       "observed_date": "2026-12-10",
       "published_at": "2026-12-10",
-      "age_days": 22,
+      "age_days": 23,
       "limit_days": 90,
       "status": "valid",
       "status_label": "有效",
@@ -2271,7 +2271,7 @@
       "unit": "万头",
       "observed_date": "2026-12-10",
       "published_at": "2026-12-10",
-      "age_days": 22,
+      "age_days": 23,
       "limit_days": 90,
       "status": "valid",
       "status_label": "有效",
@@ -2283,17 +2283,17 @@
     {
       "field": "hog_price",
       "label": "生猪出栏均价（外三元）",
-      "value": "9.50",
+      "value": "8.50",
       "unit": "元/公斤",
-      "observed_date": "2027-01-01",
-      "published_at": "2027-01-01",
+      "observed_date": "2027-01-02",
+      "published_at": "2027-01-02",
       "age_days": 0,
       "limit_days": 7,
       "status": "valid",
       "status_label": "有效",
-      "source_tag": "[诸城本地·2027-01-01]",
+      "source_tag": "[诸城本地·2027-01-02]",
       "note": "本地价格按 专项分析 > 中国养猪网 > 搜猪网 顺位取数",
-      "quote": "生猪(外三元) 9.5 元/公斤",
+      "quote": "生猪(外三元) 8.5 元/公斤",
       "url": "https://zhujia.zhuwang.com.cn/pigprice-370782.shtml"
     },
     {
@@ -2303,7 +2303,7 @@
       "unit": "元/公斤",
       "observed_date": "2026-07-23",
       "published_at": "2026-07-23",
-      "age_days": 162,
+      "age_days": 163,
       "limit_days": 180,
       "status": "valid",
       "status_label": "有效",
@@ -2382,32 +2382,48 @@
     "hog_profit_loss_note": "按出栏体重120公斤/头测算，第52周自繁自养头均亏损约300元，外购仔猪育肥模式头均亏损约240元，中小养殖户经营压力持续存在",
     "source_tag": "[山东省级代理·2026-12-30]",
     "fresh": true,
-    "age_days": 2
+    "age_days": 3
   },
   "cross_validation": {
     "threshold_pct": 3.0,
     "zhue": {
       "source_id": "ZHUE_ZHUCENG",
       "latest": {
-        "date": "2026-12-31",
-        "value": 9.5,
+        "date": "2027-01-02",
+        "value": 8.8,
         "unit": "元/公斤",
         "region": "诸城市",
         "breed": "外三元",
-        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21239779"
+        "url": "https://bj.zhue.com.cn/mobi/view.php?id=21245913"
       },
-      "source_tag": "[诸城本地·2026-12-31]",
+      "source_tag": "[诸城本地·2027-01-02]",
       "comparison": {
-        "status": "consistent",
-        "status_label": "一致（同日价差 -0.20 元/公斤，-2.06%，阈值 ≤3%）",
-        "tone": "good",
-        "compared_date": "2026-12-31",
-        "cnw_value": 9.7,
-        "value": 9.5,
-        "diff": -0.2,
-        "diff_pct": -2.06
+        "status": "divergent",
+        "status_label": "分歧（同日价差 +0.30 元/公斤，+3.53%，超过 ≤3% 阈值）",
+        "tone": "warn",
+        "compared_date": "2027-01-02",
+        "cnw_value": 8.5,
+        "value": 8.8,
+        "diff": 0.3,
+        "diff_pct": 3.53
       },
       "recent": [
+        {
+          "date": "2027-01-02",
+          "value": 8.8,
+          "unit": "元/公斤",
+          "region": "诸城市",
+          "breed": "外三元",
+          "url": "https://bj.zhue.com.cn/mobi/view.php?id=21245913"
+        },
+        {
+          "date": "2027-01-01",
+          "value": 8.5,
+          "unit": "元/公斤",
+          "region": "诸城市",
+          "breed": "外三元",
+          "url": "https://bj.zhue.com.cn/mobi/view.php?id=21243013"
+        },
         {
           "date": "2026-12-31",
           "value": 9.5,
@@ -2455,22 +2471,6 @@
           "region": "诸城市",
           "breed": "外三元",
           "url": "https://bj.zhue.com.cn/mobi/view.php?id=21223288"
-        },
-        {
-          "date": "2026-12-25",
-          "value": 10.1,
-          "unit": "元/公斤",
-          "region": "诸城市",
-          "breed": "外三元",
-          "url": "https://bj.zhue.com.cn/mobi/view.php?id=21220043"
-        },
-        {
-          "date": "2026-12-24",
-          "value": 10.0,
-          "unit": "元/公斤",
-          "region": "诸城市",
-          "breed": "外三元",
-          "url": "https://bj.zhue.com.cn/mobi/view.php?id=21216709"
         }
       ]
     },
@@ -2480,7 +2480,7 @@
       "source_tag": "[诸城本地·待补]",
       "comparison": {
         "status": "not_in_recent_tables",
-        "status_label": "已扫描 5 篇近期山东分县表；公开表中最近未出现“潍坊市—诸城市”行，未用其他县行替代",
+        "status_label": "已扫描 0 篇近期山东分县表；公开表中最近未出现“潍坊市—诸城市”行，未用其他县行替代",
         "tone": "neutral"
       }
     },
@@ -2765,10 +2765,6 @@
       "subtitle": "近 120 天 · 对照本地综合成本区间",
       "unit": "元/公斤",
       "points": [
-        {
-          "date": "2026-09-03",
-          "value": 11.1
-        },
         {
           "date": "2026-09-04",
           "value": 11.3
@@ -3248,6 +3244,10 @@
         {
           "date": "2027-01-01",
           "value": 9.5
+        },
+        {
+          "date": "2027-01-02",
+          "value": 8.5
         }
       ],
       "band": {
@@ -3256,10 +3256,10 @@
         "label": "本地综合成本区间"
       },
       "latest": {
-        "value": 9.5,
-        "date": "2027-01-01"
+        "value": 8.5,
+        "date": "2027-01-02"
       },
-      "source_tag": "[诸城本地·2027-01-01]",
+      "source_tag": "[诸城本地·2027-01-02]",
       "note": "只展示当前位置；区间来自诸城专项分析，非预测。"
     },
     "pig_grain": {
@@ -3268,10 +3268,6 @@
       "subtitle": "近 60 天 · 深度亏损线 5.00",
       "unit": ": 1",
       "points": [
-        {
-          "date": "2026-11-02",
-          "value": 4.4
-        },
         {
           "date": "2026-11-03",
           "value": 4.3
@@ -3511,14 +3507,18 @@
         {
           "date": "2027-01-01",
           "value": 4.59
+        },
+        {
+          "date": "2027-01-02",
+          "value": 4.11
         }
       ],
       "threshold": 5.0,
       "latest": {
-        "value": 4.59,
-        "date": "2027-01-01"
+        "value": 4.11,
+        "date": "2027-01-02"
       },
-      "source_tag": "[诸城本地·2027-01-01]",
+      "source_tag": "[诸城本地·2027-01-02]",
       "note": "不是预测；仅看当前是否满足补栏窗口的第三重确认。"
     },
     "sow_mom": {
@@ -4108,33 +4108,33 @@
   },
   "source_health": {
     "last_run": {
-      "at": "2027-01-01T17:30:33+08:00",
+      "at": "2027-01-02T17:18:23+08:00",
       "mode": "daily",
-      "as_of": "2027-01-01",
+      "as_of": "2027-01-02",
       "results": {
         "zhuwang": {
           "ok": true,
           "source_id": "ZHUWANG_ZHUCENG",
           "records": 367,
-          "message": "中国养猪网诸城日报：367 天，最新 2027-01-01，外三元 9.5 元/公斤、猪粮比 4.59",
+          "message": "中国养猪网诸城日报：367 天，最新 2027-01-02，外三元 8.5 元/公斤、猪粮比 4.11",
           "warnings": [],
-          "duration_ms": 10456
+          "duration_ms": 6217
         },
         "zhue": {
           "ok": true,
           "source_id": "ZHUE_ZHUCENG",
           "records": 20,
-          "message": "猪易网诸城报价：20 条，最新 2026-12-31 9.5 元/公斤",
+          "message": "猪易网诸城报价：20 条，最新 2027-01-02 8.8 元/公斤",
           "warnings": [],
-          "duration_ms": 2694
+          "duration_ms": 2354
         },
         "soozhu": {
           "ok": true,
           "source_id": "SOOZHU_SHANDONG_COUNTY",
-          "records": 5,
-          "message": "搜猪网：扫描 5 篇山东分县表；最近所扫表中无诸城市行",
+          "records": 0,
+          "message": "搜猪网：扫描 0 篇山东分县表；最近所扫表中无诸城市行",
           "warnings": [],
-          "duration_ms": 14945
+          "duration_ms": 2739
         },
         "weekly": {
           "ok": true,
@@ -4142,7 +4142,7 @@
           "records": 0,
           "message": "每周行评：列表 20 条，新增/更新 0 期（已有 57 期）",
           "warnings": [],
-          "duration_ms": 2015
+          "duration_ms": 1619
         }
       }
     }
